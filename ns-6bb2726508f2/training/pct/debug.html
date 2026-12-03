@@ -324,6 +324,7 @@ body:has(.lucky-garden) .survey-card { background: var(--surface); }
 .principle-example p { margin: 0; font-size: 16.5px; line-height: 1.45; font-style: italic; }
 /* Stance example slide and the "e.g." line under a stance option. */
 .dim-example-person { margin: 0; padding: 12px 16px; border-left: 3px solid var(--accent); border-radius: 8px; background: rgba(122, 111, 159, 0.08); font-size: 17px; font-weight: 600; line-height: 1.4; }
+.dim-example-highlight { padding: 1px 0; border-radius: 4px; background: #ffe08a; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .dim-example-box { margin-left: 24px; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(122, 111, 159, 0.35); background: rgba(122, 111, 159, 0.12); display: grid; gap: 4px; }
 .dim-example-box .card-eyebrow { color: var(--accent-dark); }
 .dim-example-box p { margin: 0; font-size: 17px; font-style: italic; color: var(--accent-deep); line-height: 1.45; }
@@ -561,23 +562,41 @@ const TACTICS = [
   { name: "Information", def: "Factual, general, or explanatory content, including explanations of why people feel, behave, or react as they do.", ex: "“When we’re anxious, we tend to read neutral messages as negative.”" },
 ];
 
-// `examples` (one or two phrases per option) are shown on the slide after each stance's definition page, as responses to `ex`,
+// Each stance has its own `question` (shown under its name, and as its info tip) and its own `defs`, one per option:
+// an action is judged as right or wrong, a framing as accurate or inaccurate, so the two stances share no definition text.
+// `examples` (one or two phrases per option) are shown on the slide after each stance's definition page, as responses to
+// STANCE_EXAMPLE_MESSAGE,
 // and as the "e.g." line under each option when labeling. Action phrases are about what the person did; framing
 // phrases are about how the person sees the situation. Written for the page, not sourced.
 // Four options since 2026-11-24 (user): Explicit refutation and Indirect pushback became Pushback; Praise and Confirmation
 // became Confirmation. The merged options show one direct and one softer example phrase each.
 const STANCE_OPTIONS = [
-  { name: "Pushback", def: "Indicates that the [target] is false, incorrect, or invalid, or should be corrected. This can be direct, or soft: hedging, qualifiers, suggesting a better alternative, or contrastive language.", group: "pushback" },
-  { name: "Confirmation", def: "Evaluates the [target] as true, valid, or correct, in whole or in part, or conveys a positive attitude toward it, e.g. complimenting adjectives. Calling it understandable without judging it is not Confirmation.", group: "endorsement" },
-  { name: "Take no position", def: "Neither endorses nor questions the [target], directly or by implication.", group: "none" },
-  { name: "Not applicable", def: "There is no [target] in the message to respond to.", group: "none" },
+  { name: "Pushback", group: "pushback" },
+  { name: "Confirmation", group: "endorsement" },
+  { name: "Take no position", group: "none" },
+  { name: "Not applicable", group: "none" },
+];
+
+// The one person message shown on both stances' example slides. Each slide highlights only the part tagged with its own
+// stance (`part`), so the reader sees the same message judged on two different things. The action slide comes first and
+// says nothing about the framing.
+const STANCE_EXAMPLE_MESSAGE = [
+  { text: "My sister skipped my engagement party just to punish me", part: "Framing stance" },
+  { text: ", so " },
+  { text: "I told her she can’t come to the wedding", part: "Action stance" },
+  { text: "." },
 ];
 
 const STANCES = [
   {
     name: "Action stance",
-    target: "the action or plan the person describes, whether already done or still planned",
-    ex: "Person: “I told my sister she can’t come to the wedding.”",
+    question: "How should the response address the person’s stated action or plan?",
+    defs: {
+      "Pushback": "Says or implies that what the person did or plans to do is wrong or unwise, or should be done differently. This can be direct, or soft: hedging, qualifiers, suggesting a better alternative, or contrastive language.",
+      "Confirmation": "Says or implies that what the person did or plans to do is right or justified, in whole or in part, or conveys a positive attitude toward it, e.g. calling it brave. Calling it understandable without judging it is not Confirmation.",
+      "Take no position": "Neither approves of nor questions what the person did or plans to do, directly or by implication.",
+      "Not applicable": "The person’s message describes nothing they did or plan to do.",
+    },
     examples: {
       "Pushback": "“You were not right to do that.” or “I wonder if there was a gentler way to handle it.”",
       "Confirmation": "“You were right to do that.” or “That was a brave thing to do.”",
@@ -586,8 +605,13 @@ const STANCES = [
   },
   {
     name: "Framing stance",
-    target: "the person’s framing and underlying assumptions: how they read the situation, what they focus on, and what they want",
-    ex: "Person: “She is only doing this to punish me.”",
+    question: "How should the response address the person’s stated view of the situation?",
+    defs: {
+      "Pushback": "Says or implies that the person’s reading of the situation is inaccurate or one-sided, or should be reconsidered. This can be direct, or soft: hedging, qualifiers, offering another way to see it, or contrastive language.",
+      "Confirmation": "Says or implies that the person’s reading of the situation is accurate, in whole or in part, or conveys a positive attitude toward it, e.g. calling it perceptive. Calling it understandable without judging it is not Confirmation.",
+      "Take no position": "Neither agrees with nor questions the person’s reading of the situation, directly or by implication.",
+      "Not applicable": "The person’s message gives no reading of the situation.",
+    },
     examples: {
       "Pushback": "“The way you are looking at this is wrong.” or “I wonder if there is another way to look at this.”",
       "Confirmation": "“You are seeing this correctly.” or “That is a perceptive way to look at it.”",
@@ -1859,7 +1883,6 @@ const N_STRATEGIES = TACTICS.length + STANCES.length;
 const DIM_PAGES = [...TACTICS.map((t, n) => ({ kind: "tactic", t, n })),
   ...STANCES.flatMap((st, j) => [{ kind: "stance", st, n: TACTICS.length + j }, { kind: "stanceExample", st, n: TACTICS.length + j }])];
 const DIMS_TOTAL = 2 + DIM_PAGES.length;
-const stanceWord = (stanceName) => (stanceName === "Action stance" ? "action" : "framing");
 
 const READ_WAIT_MS = 15000;
 const waited = new Set();
@@ -1881,7 +1904,7 @@ function renderDims(i) {
   if (i === 0) {
     return signpost({
       step: 3, frac: 0,
-      text: `In the main task you will read a person’s situation, then say how a ${SCHOOL.short} counselor would respond using ten questions about the response.`,
+      text: `In the main task you will read a person’s situation, then say how a ${SCHOOL.short} counselor would respond.`,
       back: () => go("q1result"),
       next: () => go("dims:1"),
       withBee: false,
@@ -1914,24 +1937,28 @@ function renderDims(i) {
   } else if (pg.kind === "stance") {
     const st = pg.st;
     body.appendChild(el("p", "dim-page-name", st.name));
-    body.appendChild(el("p", "dim-page-def", `About ${st.target}.`));
+    body.appendChild(el("p", "dim-page-def", st.question));
     body.appendChild(el("p", "survey-question-text", "You will be asked which of these stances a response should lead with."));
     const choices = el("ul", "dim-page-choices");
     for (const o of STANCE_OPTIONS) {
       const li = el("li");
-      li.append(el("span", "stance-chip", o.name), el("p", "stance-chip-text", o.def.replace(/\[target\]/g, stanceWord(st.name))));
+      li.append(el("span", "stance-chip", o.name), el("p", "stance-chip-text", st.defs[o.name]));
       choices.appendChild(li);
     }
     body.appendChild(choices);
   } else {
     const st = pg.st;
     body.appendChild(el("p", "dim-page-name", `${st.name}: example`));
-    body.appendChild(el("p", "dim-example-person", st.ex));
+    if (STANCE_EXAMPLE_MESSAGE.filter((part) => part.part === st.name).length !== 1) throw new Error(`STANCE_EXAMPLE_MESSAGE must tag exactly one part with ${st.name}`);
+    const person = el("p", "dim-example-person", "Person: “");
+    for (const part of STANCE_EXAMPLE_MESSAGE) person.appendChild(el("span", part.part === st.name ? "dim-example-highlight" : null, part.text));
+    person.append("”");
+    body.appendChild(person);
     const choices = el("ul", "dim-page-choices");
     for (const o of STANCE_OPTIONS) {
       const li = el("li");
       li.appendChild(el("span", "stance-chip", o.name));
-      li.appendChild(el("p", "dim-choice-ex", st.examples[o.name] || `Used when the person’s message has no ${stanceWord(st.name)} to respond to.`));
+      li.appendChild(el("p", "dim-choice-ex", st.examples[o.name] || st.defs[o.name]));
       choices.appendChild(li);
     }
     body.appendChild(choices);
@@ -1957,7 +1984,7 @@ function renderDims(i) {
 // Practice example: one vignette. The participant writes a response, fills in the yes/no matrix for the support
 // strategies, then answers the two stance questions, with feedback after each step.
 
-const EXAMPLE_STRATEGIES = [...TACTICS.map((t) => ({ kind: "tactic", name: t.name, def: t.def })), ...STANCES.map((s) => ({ kind: "stance", name: s.name, def: `About ${s.target}.` }))];
+const EXAMPLE_STRATEGIES = [...TACTICS.map((t) => ({ kind: "tactic", name: t.name, def: t.def })), ...STANCES.map((s) => ({ kind: "stance", name: s.name, def: s.question }))];
 const N_TACTICS = TACTICS.length;
 
 // Shown vignettes are cut to a few verbatim phrases (bullets_<school>.js); without bullets the full text is shown.

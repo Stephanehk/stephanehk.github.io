@@ -314,15 +314,31 @@ body:has(.lucky-garden) .survey-card { background: var(--surface); }
 .dim-list--two { grid-template-columns: 1fr 1fr; }
 @media (max-width: 680px) { .dim-list--two { grid-template-columns: 1fr; } }
 
-/* Collapsed examples. */
-details.example { font-size: 14.5px; line-height: 1.45; }
-details.example summary { cursor: pointer; width: fit-content; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--accent-dark); }
-details.example p { margin: 4px 0 0; font-style: italic; }
-.dim details.example, .dim-page-choices details.example { margin-top: 6px; }
+/* Principle example (one principle per page). */
+.principle-example { padding: 14px 16px; border-radius: 10px; border: 1px solid var(--rule); background: var(--surface-strong); display: grid; gap: 6px; }
+.principle-example p { margin: 0; font-size: 16.5px; line-height: 1.45; font-style: italic; }
+/* Stance example slide and the "e.g." line under a stance option. */
+.dim-example-person { margin: 0; padding: 12px 16px; border-left: 3px solid var(--accent); border-radius: 8px; background: rgba(122, 111, 159, 0.08); font-size: 17px; font-weight: 600; line-height: 1.4; }
+.dim-example-highlight { padding: 1px 0; border-radius: 4px; background: #ffe08a; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.dim-example-box { margin-left: 24px; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(122, 111, 159, 0.35); background: rgba(122, 111, 159, 0.12); display: grid; gap: 4px; }
+.dim-example-box .card-eyebrow { color: var(--accent-dark); }
+.dim-example-box p { margin: 0; font-size: 17px; font-style: italic; color: var(--accent-deep); line-height: 1.45; }
+.stance-chip { display: inline-block; padding: 3px 10px; border-radius: 8px; border: 1px solid rgba(122, 111, 159, 0.35); background: rgba(122, 111, 159, 0.14); color: var(--accent-deep); font-weight: 700; font-size: 15px; }
+.stance-chip-text { margin: 6px 0 0; }
+.dim-page-choices .dim-choice-ex { margin-top: 6px; }
+.signpost-note { margin: 0; padding: 10px 18px; border-radius: 10px; border: 1px solid rgba(122, 111, 159, 0.3); background: rgba(122, 111, 159, 0.12); color: var(--accent-deep); font-size: 17px; font-weight: 600; }
+.choice-text { display: grid; gap: 2px; }
+.choice-eg { font-size: 13.5px; font-style: italic; color: var(--ink-soft); line-height: 1.35; }
 /* Vignette cut to bullets. */
 .vignette-bullets { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .vignette-bullets li::first-letter { text-transform: uppercase; }
 .vignette .speak-control { justify-self: start; }
+.principle-example { grid-template-columns: 1fr auto; align-items: center; gap: 16px; }
+.principle-example-lines { display: grid; gap: 6px; }
+.speak-button--attention { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(122, 111, 159, 0.45); animation: speak-attention 0.5s ease-in-out 4; }
+@keyframes speak-attention { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.flash-message { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 50; padding: 12px 20px; border-radius: 12px; background: var(--accent-deep); color: #fff; font-size: 16px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); animation: flash-fade 3.2s ease forwards; }
+@keyframes flash-fade { 0% { opacity: 0; transform: translate(-50%, -8px); } 8%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
 /* Written response. */
 .write-box { width: 100%; min-height: 200px; padding: 12px 14px; border: 1px solid var(--rule-strong); border-radius: 10px; background: var(--surface-strong); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
 .write-box:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
