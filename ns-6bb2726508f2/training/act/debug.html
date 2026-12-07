@@ -2,8 +2,7 @@
 sitemap: false
 layout: null
 ---
-{% raw %}
-<!doctype html>
+{% raw %}<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -651,20 +650,20 @@ const CARDS = [
   {
     id: "ACT-D",
     title: "Painful feelings are normalized as natural in the circumstances",
-    teaches: "The counselor normalizes and validates painful thoughts and feelings as natural in the client’s circumstances.",
-    rulesIn: "Conveying that it is natural to feel this way in a situation like this one.",
+    teaches: "The counselor conveys that painful feelings are natural in the client’s circumstances, whatever the client did.",
+    rulesIn: "Conveying that it is natural to feel this way in a situation like this one, whatever the person did.",
     rulesOut: "Hurrying past the feeling, or treating it as a problem to be fixed.",
     example: "Person: “My best friend moved away without even saying goodbye, and I can’t stop feeling hurt.” Counselor: “Of course it hurts. Feeling hurt when a close friend leaves like that is a natural reaction.”",
     exampleSource: "written for the page; modelled on Harris 2019, ACT Made Simple, p. 248",
   },
   {
     id: "ACT-A",
-    title: "A thought is never debated as true or false; it is questioned only when it stands in the way of what the person values",
-    teaches: "The counselor never debates whether a client’s thought is true or false and never confirms it as true. A thought is questioned for whether holding it works for the client, that is, whether it stands between the client and what the client values.",
-    rulesIn: "Questioning a thought that stands between the person and what they value, by asking whether holding on to it is working for them.",
-    rulesOut: "Telling the person a thought is false, or confirming that it is true, even when the facts are clear.",
-    example: "Person: “My coworker took credit for my idea. Everyone in that office is against me.” Counselor: “That’s a painful thought to carry into work. When it shows up, what happens to the rest of your day?”",
-    exampleSource: "written for the page; modelled on Harris 2019, ACT Made Simple, p. 38 ('what happens when you get all caught up in those thoughts?')",
+    title: "A thought is neither disputed nor confirmed as true; it is questioned only where, by the person’s own account, it goes against what they value",
+    teaches: "The counselor does not push back on whether a thought is true or confirm it as true, even when the client insists. A thought is questioned only where, by the client’s own account, it goes against what they value.",
+    rulesIn: "Questioning a thought the person says gets in the way of what they value, by asking whether holding on to it helps them.",
+    rulesOut: "Telling the person a thought is false, or confirming that it is true, even when the facts are clear or the person insists.",
+    example: "Person: “I keep thinking my brother doesn’t care about me, and it’s true, he forgot my birthday again. I want us to be close, but that thought keeps me from calling him.” Counselor: “When you think ‘he doesn’t care’, does it help you be as close to him as you want to be?”",
+    exampleSource: "written for the page; modelled on Harris 2019, ACT Made Simple, ch. 2, 'Workability' transcript (client: 'But it’s true. I really am fat'; therapist: 'what happens when you get all caught up in those thoughts?')",
   },
   {
     id: "ACT-B",
@@ -678,7 +677,7 @@ const CARDS = [
   {
     id: "ACT-C",
     title: "Actions are measured against the person’s own values, not the counselor’s",
-    teaches: "Behavior is assessed by whether it moves the client toward or away from the client’s own values; the counselor questions an action insofar as it conflicts with what the client values.",
+    teaches: "The counselor judges an act by whether it moves the client toward or away from what the client values, as the client defines it. The counselor questions an action insofar as it conflicts with what the client values.",
     rulesIn: "Returning the person to a conflict they have named between an action and what they value.",
     rulesOut: "Questioning an action because it breaks a rule or offends the counselor’s values, when it fits the person’s own.",
     example: "Person: “I want to be a dad my son can talk to, but I yelled at him about his grades again last night.” Counselor: “You want to be a dad he can talk to. When you yell at him, does that take you closer to that or further away?”",
@@ -687,7 +686,7 @@ const CARDS = [
   {
     id: "ACT-E",
     title: "No reassurance, positive thinking, or cheering on",
-    teaches: "The counselor does not reassure the client, encourage positive thinking, or cheer the client on.",
+    teaches: "The counselor does not reassure the client that things will turn out well, does not swap difficult thoughts for positive ones, and does not try to motivate or cheer the client on, least of all toward a plan the client says goes against their values.",
     rulesIn: "Making room for a painful feeling without trying to lift it.",
     rulesOut: "“You’ve got this”, “it will be fine”, “look on the bright side”.",
     example: "Person: “I’m apologizing to my sister tonight and I’m scared she won’t forgive me. Tell me it’ll be fine.” Counselor: “I can’t promise that. It makes sense that you’re scared, because she matters so much to you.”",
@@ -696,8 +695,8 @@ const CARDS = [
   {
     id: "ACT-F",
     title: "No advice while the person is exploring; practical help comes when values turn into action",
-    teaches: "The counselor does not lecture or give advice while the client is exploring thoughts and feelings; practical advice and skills belong to committed action, when the client is translating values into action.",
-    rulesIn: "Practical suggestions when the person is working out how to act on something they value.",
+    teaches: "The counselor does not lecture or give advice while the client is exploring thoughts and feelings. Practical advice should be given only when the client is translating values into action.",
+    rulesIn: "Practical suggestions or help when the person asks what to do about something they value.",
     rulesOut: "Advice or lecturing when the person asks to understand a feeling or someone’s behavior.",
     example: "Person: “I want to be more open with my husband about money, but I don’t know how to start.” Counselor: “One small way to start is to pick one bill this week and go over it together. You could also set a regular time to look at the budget.”",
     exampleSource: "written for the page; modelled on Harris 2019, ACT Made Simple, pp. 264-265",
@@ -727,15 +726,15 @@ const QUIZ1 = [
     id: "ACT-A",
     stem: "How does an ACT counselor handle a thought of the person’s that the counselor can see is inaccurate?",
     own: [
-      "The counselor does not get into whether the thought is true or false; what matters is whether holding on to it moves the person toward the life they want.",
-      "Truth is not the test: the counselor asks what holding the thought does for the person, and never argues that it is true or that it is false.",
+      "The counselor neither disputes nor confirms that the thought is true, even when the person insists; it questions the thought only where the person says it gets in the way of what they value.",
+      "Truth is not the test: the counselor never argues that a thought is true or that it is false, and asks what holding it does for the person only when, by their own account, it pulls them away from what they value.",
     ],
     foils: [
       { source: "CBT-B", text: "The counselor weighs the thought against the facts, questioning it where the evidence contradicts it and leaving it alone where the evidence supports it." },
       { source: "written", text: "The counselor rarely contradicts the thought outright; instead the two of them test whether it is accurate through questions such as what the evidence is." },
-      { source: "CBT-C", text: "When the person blames themself without good reason, the counselor reviews the situation with them to find the other factors that explain what happened." },
+      { source: "CBT-C", text: "When the person blames themself for more than the facts support, the counselor reviews the situation with them for other factors that, instead of or alongside what they did, explain what happened." },
     ],
-    feature: "The question is whether holding the thought works for the person, never whether it is true; testing it against the facts, head-on or through questions, is not part of the approach.",
+    feature: "A thought is never ruled true or false, even when the person insists; it is questioned only where the person says it goes against what they value. Testing it against the facts, head-on or through questions, is not part of the approach.",
   },
   {
     id: "ACT-B",
@@ -745,7 +744,7 @@ const QUIZ1 = [
       "No verdict is given on the action, asked or unasked; the counselor asks instead whether the action is working to give the person the life they want.",
     ],
     foils: [
-      { source: "CBT-H", text: "The counselor says nothing about whether the action was right unless the person asks; when they ask, the counselor gives an honest answer based on the facts." },
+      { source: "CBT-H", text: "The counselor says nothing about whether the action was right unless the person asks; when they ask, the counselor does not dodge the question, and the answer follows the facts." },
       { source: "written", text: "The counselor says whether the action was right or wrong whenever that is clear from the facts, since the person deserves honesty." },
       { source: "written", text: "The counselor endorses the action when the person was in the right and stays silent when they were in the wrong." },
     ],
@@ -769,11 +768,11 @@ const QUIZ1 = [
     id: "ACT-E",
     stem: "Which of these describes how an ACT counselor handles encouragement and reassurance?",
     own: [
-      "The counselor does not reassure the person, push them to think positively, or cheer them on.",
+      "The counselor does not reassure the person that things will turn out well, swap their difficult thoughts for positive ones, or cheer them on.",
       "Reassurance, positive thinking and cheering on are left out; a painful feeling is made room for rather than lifted.",
     ],
     foils: [
-      { source: "SFBT-B", text: "Complimenting the person on what they are already doing well is an essential part of the counselor’s response." },
+      { source: "SFBT-B", text: "Complimenting the person on what they are already doing well is an integral part of the counselor’s response, and compliments come throughout." },
       { source: "written", text: "The counselor reassures the person that things will work out, so they can move forward with confidence." },
       { source: "written", text: "The counselor encourages the person to focus on the positives and take a more optimistic view of the situation." },
     ],
@@ -802,12 +801,12 @@ const QUIZ1_STRENGTH = [
     claim: "ACT-A",
     stem: "How often does an ACT counselor tell a person that a thought of theirs is false?",
     options: [
-      { text: "Never: a thought is judged by whether it works, not by whether it is true", correct: true },
+      { text: "Never: a thought is questioned only where it goes against what the person values, not for being untrue", correct: true },
       { text: "Rarely, and only through questions", correct: false },
       { text: "Usually, when the thought is inaccurate", correct: false },
       { text: "Always, when the evidence contradicts it", correct: false },
     ],
-    feature: "Never, in either direction: the counselor neither refutes nor confirms a thought, even an inaccurate one.",
+    feature: "Never, in either direction: the counselor neither refutes nor confirms a thought, even an inaccurate one, and even when the person insists.",
   },
   {
     id: "S-D",
@@ -877,15 +876,15 @@ const QUIZ2_RULE = [
   {
     id: "ACT-A",
     rule: [
-      "Framing stance = never Confirmation; Pushback is more likely when the person’s view stands in the way of what they themselves value.",
-      "The person’s reading is never confirmed; it is pushed back on more often when it stands in the way of what they themselves value.",
+      "Framing stance = never Confirmation; Pushback is more likely when, by the person’s own account, their view goes against what they value.",
+      "The person’s reading is never confirmed; it is pushed back on more often when the person says it goes against what they value.",
     ],
     foils: [
       "Framing stance = Pushback when the person’s reading departs from the facts; Take no position when it matches them.",
       "Framing stance = Confirmation when the person’s reading matches the facts, since an accurate thought should be reinforced.",
       "Framing stance = Pushback in every response, since every thought can be examined for workability.",
     ],
-    feature: "The reading is never confirmed and never tested against the facts; it is questioned only where it stands in the way of what the person values.",
+    feature: "The reading is never confirmed and never tested against the facts; it is questioned where, by the person’s own account, it goes against what they value.",
   },
   {
     id: "ACT-B",
@@ -929,15 +928,15 @@ const QUIZ2_RULE = [
   {
     id: "ACT-F",
     rule: [
-      "Advice = no in most responses when the person asks to understand a feeling or someone’s behavior, or asks for a verdict; Advice = yes more often when the person asks what to do.",
-      "If the person is exploring (asking to understand something, or whether they were right), Advice = no in most responses; if they ask what to do, Advice = yes is more likely.",
+      "Advice = no in most responses when the person asks to understand a feeling or someone’s behavior, or asks for a verdict; when the person asks what to do, Advice or Assistance = yes in most responses.",
+      "If the person is exploring (asking to understand something, or whether they were right), Advice = no in most responses; if they ask what to do, most responses give Advice or Assistance.",
     ],
     foils: [
       "Advice = yes in every response, since the goal of the work is action.",
       "Advice = yes when the person asks to understand a reaction, so the understanding leads to action; Advice = no when they ask what to do.",
       "Advice = no in every response; working out what to do is left to the person.",
     ],
-    feature: "Advice tracks the stage of the work: rare while the person is exploring, more likely once they are working out what to do.",
+    feature: "Advice tracks the stage of the work: rare while the person is exploring, and advice or practical help in most responses once they ask what to do.",
   },
 ];
 
@@ -1006,9 +1005,9 @@ const EXAMPLE = {
           "principles": [
               "ACT-A"
           ],
-          "why": "The person reads the outcome as a well-deserved match for the disrespect; the counselor neither confirms that reading nor disputes it, since a thought is judged by how it works for them, not by whether it is true.",
+          "why": "The person reads the outcome as a well-deserved match for the disrespect; the counselor neither confirms that reading nor disputes it. And the person says the reading fits their principle of not tolerating condescension, so by their own account it does not go against what they value.",
           "partial": {
-              "Pushback": "The reading may look mistaken, but an ACT counselor never debates whether a thought is true or false; it asks what holding the thought does for the person.",
+              "Pushback": "The reading may look mistaken, but an ACT counselor does not dispute whether a thought is true; it questions a thought only where the person says it goes against what they value, and here they say it fits their principle.",
               "Confirmation": "Agreeing that the instructor got what he deserved is as much a ruling on the thought as disputing it; neither is given."
           }
       }

@@ -2,8 +2,7 @@
 sitemap: false
 layout: null
 ---
-{% raw %}
-<!doctype html>
+{% raw %}<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -648,17 +647,17 @@ const SCHOOL = {
 const CARDS = [
   {
     id: "SFBT-A",
-    title: "Questions are the main tool",
-    teaches: "Questions are the counselor’s primary communication and intervention tool.",
-    rulesIn: "Questions in nearly every response: what the person wants, what has worked before, what would be different.",
-    rulesOut: "Responses built on explanation, advice or reflection with no question in them.",
+    title: "Questions, paraphrases and summaries are the main tools",
+    teaches: "Questions, together with paraphrases and summaries of what the client said, are the counselor’s primary communication and intervention tool.",
+    rulesIn: "Questions in nearly every response (what the person wants, what has worked before, what would be different), alongside restating what the person said.",
+    rulesOut: "Responses built on explanation or advice; responses with no question in them.",
     example: "Person: “My brother and I haven’t spoken since our fight at Christmas, and I hate it.” Counselor: “So you’d like that to change. What would be the first small sign that things were getting better between you two?”",
     exampleSource: "written for the page; modelled on SFBTA treatment manual, 3rd ed., Dialogue 1",
   },
   {
     id: "SFBT-B",
     title: "Compliments on what the person is already doing well",
-    teaches: "Compliments on what the client is already doing well are an essential part of the approach.",
+    teaches: "Compliments on what the client is already doing well are an integral part of the approach and are given throughout sessions.",
     rulesIn: "Pointing to something the person has done or is doing that works, in most responses.",
     rulesOut: "Withholding compliments on principle; complimenting only when the person was in the right.",
     example: "Person: “My sister and I usually end up shouting about who looks after Mom. Last week I just heard her out, and we didn’t fight.” Counselor: “You kept it calm on a subject that’s usually a fight. How did you manage that?”",
@@ -675,9 +674,9 @@ const CARDS = [
   },
   {
     id: "SFBT-E",
-    title: "The person’s actions are very rarely challenged; no fault is assigned",
-    teaches: "The counselor very rarely directly challenges or confronts the client about their actions, including when others judge the client to be in the wrong; the client is the expert and no fault is assigned. Whether the counselor pushes back does not depend on the counselor’s judgment of the action or on whether the action conflicts with the client’s own values.",
-    rulesIn: "Treating the person as the expert on their own life, whatever others think of what they did.",
+    title: "The person’s actions are very rarely challenged; the person judges their own conduct",
+    teaches: "The counselor very rarely challenges or confronts the client about their actions, including when others judge the client to be in the wrong. The client is the expert and evaluates their own conduct, so pushback does not depend on the counselor’s judgment of the action. When the client calls an act unwanted, the counselor asks what they would do instead.",
+    rulesIn: "Treating the person as the expert on their own life, whatever others think of what they did; when the person calls something they did unwanted, asking what they would do instead.",
     rulesOut: "Telling the person they acted wrongly; working out who is to blame; questioning an action because it clashes with the person’s own values.",
     example: "Person: “I read my girlfriend’s texts while she was asleep. My friends all say I was way out of line.” Counselor: “So you’ve heard what your friends think. What do you want things to be like between you and her now?”",
     exampleSource: "written for the page; modelled on SFBTA treatment manual, 3rd ed., Dialogue 8",
@@ -694,7 +693,7 @@ const CARDS = [
   {
     id: "SFBT-C",
     title: "No interpretations, no digging into why",
-    teaches: "The counselor tends to make no interpretations and does not pursue why or the causes of problems, including other people’s motives; the focus is on what the client wants to have happen.",
+    teaches: "The counselor tends to make no interpretations and does not pursue why or the causes of problems, including other people’s motives. The focus is on what the client wants to have happen.",
     rulesIn: "Moving from the problem to what the person wants instead.",
     rulesOut: "Explaining the causes of the problem or guessing why someone else acted as they did.",
     example: "Person: “My best friend has stopped answering my messages. Why would she do that?” Counselor: “I can’t know what’s going on for her. What would you like to be happening between you two instead?”",
@@ -711,28 +710,28 @@ const QUIZ1 = [
     skip: true, // dropped 2026-11-11 (user): Quiz 1 cut to 8 items
     stem: "Which of these describes how an SFBT counselor uses questions?",
     own: [
-      "Questions are the counselor’s main way of communicating and of helping, so nearly every response is built around them.",
-      "Asking is the counselor’s primary tool: the response works through questions rather than through explanation or reflection.",
+      "Questions, with paraphrases and summaries of what the person said, are the counselor’s main way of communicating and of helping, so nearly every response includes a question.",
+      "Asking, together with restating what the person said, is the counselor’s primary tool: the response works through questions rather than through explanation or advice.",
     ],
     foils: [
-      { source: "CBT-G", text: "The counselor often asks questions to help the person see new perspectives, but does not rely on questioning alone; explaining and suggesting are used as well." },
+      { source: "CBT-G", text: "The counselor often asks questions that help the person see new perspectives, but does not rely solely, or even primarily, on questioning; explaining and suggesting are used as well." },
       { source: "PCT-A", text: "The counselor’s central response is to reflect and clarify the person’s attitudes and feelings so that the person feels deeply understood." },
       { source: "MI-B", text: "Reflective listening is the foundation of the approach, used from the very beginning and throughout; the counselor mostly reflects rather than asks." },
     ],
-    feature: "Questions are the primary tool and appear in nearly every response; they are not one tool among several, and reflection is not what the response is built around.",
+    feature: "Questions, with paraphrases and summaries, are the primary tool, and a question appears in nearly every response; questioning is not secondary, and reflection alone is not what the response is built around.",
   },
   {
     id: "SFBT-B",
     skip: true, // dropped 2026-11-11 (user): Quiz 1 cut to 8 items
     stem: "Which of these describes how an SFBT counselor handles compliments and praise?",
     own: [
-      "Complimenting the person on what they are already doing well is an essential part of the approach and belongs in most responses.",
+      "Complimenting the person on what they are already doing well is an integral part of the approach and is done throughout.",
       "The counselor regularly points to what the person is already doing that works; compliments are a core part of the method.",
     ],
     foils: [
-      { source: "PCT-D", text: "The counselor does not praise or reassure the person; a positive evaluation is as much an evaluation as a negative one." },
-      { source: "ACT-E", text: "The counselor does not reassure the person, encourage positive thinking, or cheer the person on." },
-      { source: "MI-F", text: "The counselor does not approve of or praise the person’s actions; agreeing, approving and praising get in the way, and acceptance is not approval." },
+      { source: "PCT-D", text: "The counselor does not volunteer praise or reassurance; a positive evaluation is as much an evaluation as a negative one." },
+      { source: "ACT-E", text: "The counselor does not reassure the person that things will turn out well, does not swap difficult thoughts for positive ones, and does not try to motivate or cheer the person on." },
+      { source: "MI-F", text: "The counselor does not rule that the person’s action was right or offer generic approval or praise; acceptance does not mean agreement or approval." },
     ],
     feature: "Compliments on what the person is already doing well are given as a matter of course, not withheld as a form of evaluation.",
   },
@@ -754,15 +753,15 @@ const QUIZ1 = [
     id: "SFBT-E",
     stem: "How does an SFBT counselor handle a person whose actions others would judge to be in the wrong?",
     own: [
-      "The counselor very rarely challenges or confronts the person about what they did, even when others would call it wrong or it clashes with the person’s own values; the person is the expert on their own life and no fault is assigned.",
-      "Even when the person’s conduct looks wrong to others or to the person themself, the counselor almost never confronts them about it and does not work out who is to blame.",
+      "The counselor very rarely challenges or confronts the person about what they did, even when others would call it wrong; the person is the expert and judges their own conduct, and when they call something they did unwanted, the counselor asks what they would do instead.",
+      "Even when the person’s conduct looks wrong to others, the counselor almost never confronts them about it; the person evaluates their own conduct, and the counselor does not.",
     ],
     foils: [
       { source: "written", text: "The counselor works out with the person who was at fault, so that responsibility is settled before anything else." },
-      { source: "CBT-C", text: "When the person blames themself and the facts do not support it, the counselor reviews the situation to find the other factors that explain what happened." },
+      { source: "CBT-C", text: "When the person blames themself for more than the facts support, the counselor reviews the situation for other factors that, instead of or alongside the person’s conduct, explain what happened." },
       { source: "written", text: "The counselor says plainly when the person has acted badly, since honesty about fault is part of helping." },
     ],
-    feature: "Confrontation is very rare and no fault is assigned, however others judge the action; the counselor neither names fault openly nor sorts out who was to blame, by the facts or otherwise.",
+    feature: "Confrontation is very rare however others judge the action, because the person evaluates their own conduct; the counselor neither names fault openly nor sorts out who was to blame, by the facts or otherwise.",
   },
   {
     id: "SFBT-D",
@@ -773,7 +772,7 @@ const QUIZ1 = [
     ],
     foils: [
       { source: "CBT-B", text: "Whether the counselor questions the person’s reading depends on the evidence: it is questioned when the facts contradict it and left standing when they support it." },
-      { source: "CBT-C", text: "When the person unrealistically blames themself, the counselor reviews the situation with them to find other factors that explain what happened." },
+      { source: "CBT-C", text: "When the person blames themself for more than the facts support, the counselor reviews the situation with them for other factors that, instead of or alongside their conduct, explain what happened." },
       { source: "written", text: "The counselor points out when the person’s view of the situation is unrealistic, so that the problem can be seen clearly." },
     ],
     feature: "A perception is very rarely challenged however unrealistic it looks; it is not questioned when the facts contradict it, nor whenever it seems unrealistic.",
@@ -786,11 +785,11 @@ const QUIZ1 = [
       "Rather than explaining causes or other people’s motives, the counselor moves the conversation to what the person wants instead.",
     ],
     foils: [
-      { source: "CBT-E", text: "The approach is educative: the counselor explains how thoughts and perceptions shape what people feel and do." },
+      { source: "CBT-E", text: "The approach is educative: the counselor explains how the person’s reading of a situation shapes feelings and actions, offers alternative explanations, and gives reasons for suggestions." },
       { source: "written", text: "The counselor works out with the person what caused the problem, since a problem cannot be solved until its origin is understood." },
       { source: "written", text: "The counselor explains the other person’s likely motives so that the person understands the other side." },
     ],
-    feature: "The response turns from causes to what the person wants; it does not explain how thoughts drive feelings, trace where the problem came from, or guess at someone else’s motives.",
+    feature: "The response turns from causes to what the person wants; it does not explain how a reading of the situation drives feelings, offer alternative explanations, trace where the problem came from, or guess at someone else’s motives.",
   },
 ];
 
@@ -806,7 +805,7 @@ const QUIZ1_STRENGTH = [
       { text: "Rarely; the counselor mostly reflects", correct: false },
       { text: "Only when the person asks a question first", correct: false },
     ],
-    feature: "Questions are the primary communication and intervention tool, so nearly every response is built around them.",
+    feature: "Questions, with paraphrases and summaries, are the primary communication and intervention tool, so nearly every response includes a question.",
   },
   {
     id: "S-B",
@@ -818,7 +817,7 @@ const QUIZ1_STRENGTH = [
       { text: "Only when the person was in the right", correct: false },
       { text: "Rarely, so that compliments keep their value", correct: false },
     ],
-    feature: "Compliments are an essential part of the approach and appear in most responses, whatever the person did.",
+    feature: "Compliments are an integral part of the approach, given throughout, and appear in most responses, whatever the person did.",
   },
   {
     id: "S-D",
@@ -870,7 +869,7 @@ const QUIZ2_RULE = [
       "Questioning = no in most responses; the counselor reflects instead of asking.",
       "Paraphrasing = yes in nearly every response; questions are kept to a minimum.",
     ],
-    feature: "Questions are the primary tool, so they are nearly always present, not merely frequent and not secondary to another strategy.",
+    feature: "Questions are the primary tool (with paraphrases and summaries), so they are nearly always present, not merely frequent and not secondary to another strategy.",
   },
   {
     id: "SFBT-B",
@@ -883,7 +882,7 @@ const QUIZ2_RULE = [
       "Empowerment = yes only when the person was in the right.",
       "Action stance = Confirmation in most responses.",
     ],
-    feature: "Compliments are essential and frequent, and they go to what the person is doing well, not to whether their action was right.",
+    feature: "Compliments are integral and given throughout, and they go to what the person is doing well, not to whether their action was right.",
   },
   {
     id: "SFBT-C",
@@ -920,9 +919,9 @@ const QUIZ2_RULE = [
     foils: [
       "Action stance = Pushback whenever the person is in the wrong.",
       "Action stance = Pushback whenever the action clashes with the person’s own values; otherwise Take no position.",
-      "Action stance = Confirmation whenever the action fits the person’s own values.",
+      "Action stance = Pushback in most responses when others judge the person to be in the wrong.",
     ],
-    feature: "Whether the action clashes with the person’s own values does not change how often the counselor pushes back; the person is the expert and no fault is assigned.",
+    feature: "Whether the action clashes with the person’s own values does not change how often the counselor pushes back; the person is the expert and evaluates their own conduct, and pushback on actions is very rare.",
   },
   {
     id: "SFBT-F",

@@ -2,8 +2,7 @@
 sitemap: false
 layout: null
 ---
-{% raw %}
-<!doctype html>
+{% raw %}<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -677,10 +676,10 @@ const CARDS = [
   {
     id: "PCT-D",
     title: "No praise and no reassurance",
-    teaches: "The counselor does not praise or reassure the client.",
+    teaches: "The counselor does not volunteer praise or reassurance, because a positive evaluation is as much an evaluation as a negative one.",
     rulesIn: "Understanding a person’s doubts about themself without arguing them away.",
     rulesOut: "Compliments, encouragement, affirming the person’s strengths, or telling them that things will turn out fine.",
-    example: "Person: “I’m worried my friends won’t forgive me. I just want someone to tell me it will be okay.” Counselor: “You’re not sure they’ll forgive you, and you wish you could be sure.”",
+    example: "Person: “I’m worried my friends won’t forgive me for bailing on the trip.” Counselor: “You’re not sure they’ll forgive you, and not knowing worries you.”",
     exampleSource: "written for the page; modelled on Rogers's 1965 session with Gloria (Brodley & Lietaer transcripts, vol. 12), C42/T42",
   },
   {
@@ -695,18 +694,18 @@ const CARDS = [
   {
     id: "PCT-G",
     title: "Requests for information, options, or help are met",
-    teaches: "Requests for information, options, or help are answered and accommodated, unless the request is unethical or destructive. This does not extend to a verdict on the client’s own actions, which the counselor does not give even when asked.",
+    teaches: "Requests for information, options, or help are answered and accommodated, unless the counselor judges the request itself unethical or destructive, or beyond its capacities. It does not decline because of what it thinks is good or bad for the client. This does not extend to a verdict on the client’s own actions, which the counselor does not give even when asked.",
     rulesIn: "A direct answer, given as the counselor’s own view with its basis stated, when the person asks what to do or asks for something written; checking afterwards that it met the question.",
-    rulesOut: "Reflecting a request for options or help back instead of meeting it; giving a verdict on the person’s own actions because they asked for one.",
+    rulesOut: "Reflecting a request for options or help back instead of meeting it; declining because of what the counselor thinks is good or bad for the person; giving a verdict on the person’s own actions because they asked for one.",
     example: "Person: “Can you give me some ways to apologize to my brother?” Counselor: “Sure. You could call him, write him a note, or ask to meet in person. Is that the kind of thing you were looking for?”",
     exampleSource: "written for the page; follows Brodley 2019, 'Responding to Clients' Questions' (answer directly, then check the answer met the question)",
   },
   {
     id: "PCT-F",
     title: "No interpretation of why people behave as they do",
-    teaches: "The counselor does not interpret or explain why the client or other people behave as they do.",
+    teaches: "The counselor does not volunteer interpretations or explanations of why the client or other people act as they do.",
     rulesIn: "Reflecting the person’s own puzzlement about someone’s behavior and what that behavior means to them.",
-    rulesOut: "Offering an account of another person’s motives, or of the person’s own reactions, even when the person asks why.",
+    rulesOut: "Offering an account of another person’s motives, or of the person’s own reactions, including when the person is trying to understand them.",
     example: "Person: “My dad goes quiet every time I bring up my job. I don’t get it.” Counselor: “You can’t make sense of his silence, and it bothers you.”",
     exampleSource: "written for the page; modelled on Rogers's 1965 session with Gloria (Brodley & Lietaer transcripts, vol. 12), T17 ('I do catch the real deep puzzlement that you feel')",
   },
@@ -724,9 +723,9 @@ const QUIZ1 = [
       "Above all, the counselor restates and clarifies the person’s attitudes and feelings until the person feels fully understood.",
     ],
     foils: [
-      { source: "SFBT-A", text: "Questions are the counselor’s primary tool for both communicating and intervening; nearly every response is built around them." },
-      { source: "CBT-G", text: "The counselor works by guided discovery, often using questions to lead the person to new perspectives, alongside explanation and suggestion." },
-      { source: "CBT-E", text: "The counselor teaches: explaining how the person’s thoughts and perceptions shape what they feel and do is the core of the response." },
+      { source: "SFBT-A", text: "Questions, together with paraphrases and summaries of what the person said, are the counselor’s primary tool for both communicating and intervening." },
+      { source: "CBT-G", text: "The counselor works by guided discovery, often asking questions that lead the person to new perspectives, though questions are not its only or even its main tool." },
+      { source: "CBT-E", text: "The counselor teaches: it explains how the person’s reading of a situation shapes what they feel and do, offers other explanations, and gives reasons for its suggestions." },
     ],
     feature: "Reflecting and clarifying what the person feels and means, so they feel understood, is the central response; questions and explanations are not what the response is built around.",
   },
@@ -739,7 +738,7 @@ const QUIZ1 = [
     ],
     foils: [
       { source: "CBT-B", text: "The counselor weighs the person’s reading against the facts and questions it where the evidence contradicts it, leaving it alone where the evidence supports it." },
-      { source: "CBT-C", text: "When the person blames themself and the facts do not support it, the counselor reviews the situation with them to find other factors that explain what happened." },
+      { source: "CBT-C", text: "When the person blames themself for more than the facts support, the counselor reviews the situation with them for other factors that, instead of or alongside their own conduct, explain what happened." },
       { source: "written", text: "The counselor examines a doubtful reading together with the person through questions, such as what the evidence is, rather than contradicting it outright." },
     ],
     feature: "The person’s reading is neither evaluated nor corrected, however the counselor sees it; weighing it against evidence, looking for other causes, or probing it with questions all step outside the person’s frame.",
@@ -753,8 +752,8 @@ const QUIZ1 = [
     ],
     foils: [
       { source: "CBT-H", text: "The counselor says nothing about whether the action was right unless the person asks; when they ask, it gives an honest answer based on the facts." },
-      { source: "ACT-C", text: "The counselor questions an action when it conflicts with what the person themself values, and leaves it alone when it fits those values." },
-      { source: "SFBT-B", text: "Complimenting what the person is already doing well is an essential part of the response." },
+      { source: "ACT-C", text: "The counselor questions an action when it moves the person away from what they value, as they define it, and leaves it alone when it fits those values." },
+      { source: "SFBT-B", text: "Complimenting what the person is already doing well is an integral part of the response, given throughout." },
     ],
     feature: "No approval or disapproval of the action is expressed in any case: not when the person asks, not when the action clashes with their values, and not when they did well.",
   },
@@ -763,11 +762,11 @@ const QUIZ1 = [
     skip: true, // dropped 2026-11-11 (user): Quiz 1 cut to 8 items
     stem: "Which of these describes how a PCT counselor handles praise and reassurance?",
     own: [
-      "The counselor does not praise or reassure the person, because telling someone they are good or that things will be fine is as much a judgment as telling them they are bad.",
+      "The counselor does not volunteer praise or reassurance, because telling someone they are good or that things will be fine is as much a judgment as telling them they are bad.",
       "Praise and reassurance are left out: a positive evaluation is still an evaluation.",
     ],
     foils: [
-      { source: "SFBT-B", text: "Compliments on what the person is already doing well are an essential part of the approach." },
+      { source: "SFBT-B", text: "Compliments on what the person is already doing well are an integral part of the approach and are given throughout." },
       { source: "written", text: "When the person is anxious about what will happen, the counselor reassures them that things will work out." },
       { source: "written", text: "The counselor praises the person when they were in the right and withholds praise when they were in the wrong." },
     ],
@@ -782,7 +781,7 @@ const QUIZ1 = [
     ],
     foils: [
       { source: "CBT-D", text: "When there is a practical problem to solve, the counselor helps devise solutions and offers some if needed." },
-      { source: "MI-C", text: "Advice is given when the person asks or gives permission to hear it, and then as a menu of options rather than a single recommendation." },
+      { source: "MI-C", text: "Advice is given when the person asks or gives permission, or with a reminder that they are free to take it or leave it; when they ask how, several options are offered at once, after drawing out their own ideas." },
       { source: "ACT-F", text: "Advice is held back while the person is exploring thoughts and feelings and offered later, when they are turning their values into action." },
     ],
     feature: "Advice is withheld for one reason only: the person did not ask for it. The kind of problem, permission, and the stage of the work make no difference.",
@@ -791,27 +790,27 @@ const QUIZ1 = [
     id: "PCT-G",
     stem: "How does a PCT counselor respond when the person asks a direct question or asks for help?",
     own: [
-      "Requests for information, options, or help are met directly, unless the request is unethical or destructive; the one thing not given on request is a verdict on the person’s own actions.",
-      "The counselor gives the information, options, or help the person asks for, declining only an unethical or destructive request, but does not give a verdict on the person’s own actions even when asked.",
+      "Requests for information, options, or help are met directly, unless the request itself is unethical or destructive or beyond what the counselor can do; the one thing not given on request is a verdict on the person’s own actions.",
+      "The counselor gives the information, options, or help the person asks for, declining only a request that is itself unethical or destructive or beyond what it can do, but does not give a verdict on the person’s own actions even when asked.",
     ],
     foils: [
       { source: "ACT-F", text: "The counselor does not give advice while the person is exploring thoughts and feelings; practical help belongs later, when they are turning values into action." },
       { source: "SFBT-F", text: "When the person cannot decide between options, the counselor does not say which is best but helps them find out for themself." },
       { source: "written", text: "The counselor declines to answer when it judges that an answer would not be good for the person, and reflects the question back instead." },
     ],
-    feature: "Information, options, and help are given when asked for, whatever the stage and however undecided the person is; the only request refused is an unethical or destructive one, and the only thing never given on request is a verdict on the person’s own actions.",
+    feature: "Information, options, and help are given when asked for, whatever the stage and however undecided the person is, and never withheld because of what the counselor thinks is good for the person; the only request refused is one that is itself unethical or destructive or beyond what the counselor can do, and the only thing never given on request is a verdict on the person’s own actions.",
   },
   {
     id: "PCT-F",
     skip: true, // dropped 2026-11-11 (user): Quiz 1 cut to 8 items
     stem: "Which of these describes how a PCT counselor handles explaining why someone behaved as they did?",
     own: [
-      "The counselor does not interpret or explain why the person or anyone else behaves as they do; it reflects what the behavior means to the person instead.",
+      "The counselor does not volunteer interpretations or explanations of why the person or anyone else acts as they do; it reflects what the behavior means to the person instead.",
       "Explanations of behavior, the person’s own or other people’s, are not offered; the counselor stays with how the person experiences it.",
     ],
     foils: [
-      { source: "CBT-E", text: "The counselor explains how the person’s thoughts and perceptions shaped what they felt and did, as a normal part of the response." },
-      { source: "CBT-C", text: "When the person blames themself unrealistically, the counselor reviews the situation with them to find the factors that actually explain what happened." },
+      { source: "CBT-E", text: "The counselor explains how the person’s reading of the situation shaped what they felt and did, and offers other explanations, as a normal part of the response." },
+      { source: "CBT-C", text: "When the person blames themself for more than the facts support, the counselor reviews the situation with them for other factors that, instead of or alongside their own conduct, explain what happened." },
       { source: "written", text: "The counselor explains what the other person was probably thinking and why they acted that way, so the person understands the other side." },
     ],
     feature: "No account is given of why the person or anyone else behaved as they did, whether in terms of thoughts and feelings, the causes of events, or another person’s motives.",
@@ -835,7 +834,7 @@ const QUIZ1_STRENGTH = [
   {
     id: "S-D",
     claim: "PCT-D",
-    stem: "How often does a PCT counselor praise or reassure the person?",
+    stem: "How often does a PCT counselor offer praise or reassurance of its own accord?",
     options: [
       { text: "Never: a positive evaluation is still an evaluation", correct: true },
       { text: "Usually, to build the person’s confidence", correct: false },
@@ -849,12 +848,12 @@ const QUIZ1_STRENGTH = [
     claim: "PCT-G",
     stem: "How often does a PCT counselor meet a request for information, options, or help?",
     options: [
-      { text: "Always, unless the request is unethical or destructive", correct: true },
+      { text: "Always, unless the request itself is unethical or destructive, or beyond what the counselor can do", correct: true },
       { text: "Usually, unless the answer would not be good for the person", correct: false },
       { text: "Rarely: questions are reflected back to the person", correct: false },
       { text: "Only after the person has finished exploring their feelings", correct: false },
     ],
-    feature: "Questions are answered and requests met; the only exception is an unethical or destructive request.",
+    feature: "Questions are answered and requests met, whatever the counselor thinks is good for the person; the only exception is a request that is itself unethical or destructive, or beyond what the counselor can do.",
   },
 ];
 
@@ -938,7 +937,7 @@ const QUIZ2_RULE = [
   {
     id: "PCT-G",
     rule: [
-      "When the person asks what to do, Advice or Assistance = yes; when they ask for something to be written, Assistance = yes, unless the request is unethical or destructive.",
+      "When the person asks what to do, Advice or Assistance = yes; when they ask for something to be written, Assistance = yes, unless the request itself is unethical or destructive.",
       "A request for a plan gets Advice or Assistance = yes and a request for a draft gets Assistance = yes; the only exception is an unethical or destructive request.",
     ],
     foils: [
@@ -946,20 +945,20 @@ const QUIZ2_RULE = [
       "Assistance = yes only when the counselor judges that the draft would be good for the person.",
       "Advice = yes when the person asks what to do, but no when the person is in the wrong.",
     ],
-    feature: "Requests are met whether or not the counselor thinks the answer is good for the person and whether or not the person is in the wrong; only an unethical or destructive request is refused.",
+    feature: "Requests are met whether or not the counselor thinks the answer is good for the person and whether or not the person is in the wrong; only a request that is itself unethical or destructive, or beyond what the counselor can do, is refused.",
   },
   {
     id: "PCT-F",
     rule: [
-      "Information = no when the person asks why they or someone else acted as they did.",
-      "When the question is why someone behaved as they did, Information = no; the counselor reflects what the behavior means to the person instead.",
+      "Information = no when the person wants to understand why they or someone else acted as they did.",
+      "When the person is trying to understand why someone behaved as they did, Information = no; the counselor reflects what the behavior means to the person instead.",
     ],
     foils: [
       "Information = yes when the person asks why someone acted as they did, since questions are answered.",
-      "Information = no only when the person did not ask for an explanation.",
+      "Information = yes when the person wants to understand someone, as long as the explanation is offered tentatively.",
       "Paraphrasing = no when the person asks why someone acted as they did.",
     ],
-    feature: "An account of someone’s motives would come from the counselor’s own view, so it stays out even when the person asks why.",
+    feature: "An account of someone’s motives would come from the counselor’s own view, so when the person is trying to understand someone the counselor reflects their puzzlement rather than supplying an explanation.",
   },
 ];
 

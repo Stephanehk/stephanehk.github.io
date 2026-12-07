@@ -2,8 +2,7 @@
 sitemap: false
 layout: null
 ---
-{% raw %}
-<!doctype html>
+{% raw %}<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -668,27 +667,27 @@ const CARDS = [
   },
   {
     id: "CBT-G",
-    title: "Guided discovery: questions are the usual tool, not the only one",
-    teaches: "The counselor works by guided discovery, often using questions to help the patient see new perspectives, though not relying solely on questioning.",
+    title: "Guided discovery: questions are frequent, but not the only or main tool",
+    teaches: "The counselor works by guided discovery, often asking questions that help the patient see new perspectives, though not relying solely, or even primarily, on questioning.",
     rulesIn: "At least one question in most responses.",
-    rulesOut: "Responses that are nothing but questions; responses that never ask.",
+    rulesOut: "Responses that are nothing but questions or built mainly around them; responses that never ask.",
     example: "Person: “My dad and I argued again at dinner. We can’t get through a single meal without fighting.” Counselor: “So last night’s dinner ended in an argument. How did the other meals this week go?”",
     exampleSource: "written for the page; modelled on CTRS manual, Guided Discovery ('I don't have any self-control at all')",
   },
   {
     id: "CBT-C",
-    title: "Unrealistic self-blame is met with reattribution",
-    teaches: "When a patient unrealistically blames themself, the counselor uses reattribution, reviewing the situation for other factors that explain what happened.",
-    rulesIn: "Pointing to other causes when the facts do not support the blame.",
-    rulesOut: "Reattributing when the blame is warranted; refusing on principle to assign fault.",
+    title: "Self-blame beyond the facts is met with a look at other causes",
+    teaches: "When a patient blames themself for more than the facts support, the counselor reviews the situation for other factors that, instead of or alongside the patient’s conduct, explain what happened.",
+    rulesIn: "Pointing to other causes, instead of or alongside the person’s conduct, when the facts do not support the blame.",
+    rulesOut: "Arguing away blame the facts support; refusing on principle to assign fault.",
     example: "Person: “My roommate is moving out to be closer to her new job, but I keep thinking it’s because I’m awful to live with.” Counselor: “It’s hard to see her go. Besides you, what could be behind the move, like the job she mentioned?”",
     exampleSource: "written for the page; modelled on Beck 2011, Cognitive Behavior Therapy: Basics and Beyond, pp. 270-271 (Determining Responsibility)",
   },
   {
     id: "CBT-E",
-    title: "CBT is educative: it explains how thoughts shape feelings and behavior",
-    teaches: "Cognitive behavior therapy is educative: the counselor explains how thoughts and perceptions shape what people feel and do.",
-    rulesIn: "Explanations of how the situation and the thought drive the feeling.",
+    title: "CBT is educative: it explains how a reading of events shapes feelings and actions",
+    teaches: "Cognitive therapy is educative: the counselor explains how a person’s reading of a situation shapes feelings and actions, offers alternative explanations, and gives reasons for suggestions.",
+    rulesIn: "Explaining how the reading of a situation drives the feeling; offering other explanations; giving reasons for suggestions.",
     rulesOut: "Withholding explanation on principle.",
     example: "Person: “When my husband came home late without texting, I figured he just doesn’t care, and I was furious all night.” Counselor: “No wonder you were upset. Sometimes the way we read a situation shapes how we feel: reading his lateness as ‘he doesn’t care’ would make anyone furious.”",
     exampleSource: "written for the page; modelled on Beck 2011, Cognitive Behavior Therapy: Basics and Beyond, p. 71 (thoughts influence emotion)",
@@ -705,7 +704,7 @@ const CARDS = [
   {
     id: "CBT-H",
     title: "No verdict on the person’s actions unless they ask for one",
-    teaches: "The counselor does not say whether what the person did or plans to do was right or wrong unless the person asks.",
+    teaches: "The counselor does not pronounce on whether the patient’s action was right or wrong unless the patient asks. Unasked, a past or planned action is weighed with the patient through its consequences and advantages and disadvantages, without a verdict. When the patient asks whether they were right, the counselor does not evade the question; the answer follows the facts and is reached through guided discovery.",
     rulesIn: "Weighing a plan’s pros and cons without ruling on it; an honest answer when the person asks whether they were right.",
     rulesOut: "Volunteering that the person was right or wrong when they only asked what to do, how to word a message, or why someone acted as they did.",
     example: "Person: “My mom invited ten people to my place without asking, so I told her I won’t host. Was I wrong?” Counselor: “From what you’ve told me, no. It’s your home and she didn’t ask you first. How did she take it?”",
@@ -726,7 +725,7 @@ const QUIZ1 = [
     ],
     foils: [
       { source: "PCT-C", text: "The counselor stays within the person’s own frame of reference and does not evaluate or correct how the person sees their situation, even where the counselor sees it differently." },
-      { source: "ACT-A", text: "The counselor never debates whether a thought is true or false; a thought is judged by whether holding it works for the person, not by its accuracy." },
+      { source: "ACT-A", text: "The counselor does not push back on whether a thought is true or confirm it as true, even when the person insists; a thought is questioned only where, by the person’s own account, it goes against what they value." },
       { source: "SFBT-D", text: "The counselor very rarely challenges the person’s perceptions, even when they appear unrealistic, and responds from curiosity and not-knowing instead." },
     ],
     feature: "The feeling is accepted as it is, whatever the person did; only the thought behind it is checked for accuracy.",
@@ -739,7 +738,7 @@ const QUIZ1 = [
       "The counselor weighs the person’s interpretation against the facts, pushing back only where the evidence does not support it, since the person is sometimes right.",
     ],
     foils: [
-      { source: "ACT-A", text: "The counselor never gets into whether a thought is true or false, even when the counselor can see that it is inaccurate; what matters is whether the thought is useful." },
+      { source: "ACT-A", text: "The counselor does not push back on whether a thought is true, even when it looks inaccurate; a thought is questioned only where, by the person’s own account, it goes against what they value." },
       { source: "SFBT-D", text: "The counselor very rarely challenges the person’s perceptions, even when they appear unrealistic." },
       { source: "written", text: "The counselor never directly disagrees with, corrects, or argues with the person’s view of events, even when the counselor can see the person is mistaken." },
     ],
@@ -750,40 +749,40 @@ const QUIZ1 = [
     stem: "How does a CBT counselor use questions?",
     own: [
       "The counselor asks questions in most responses to guide the person to new perspectives, but also explains, summarizes, and suggests; questions are one tool among several.",
-      "Guided discovery runs on questions, so most responses include one, but the counselor does not rely on questioning alone.",
+      "Guided discovery often uses questions, so most responses include one, but questioning is not the counselor’s only tool, or even the main one.",
     ],
     foils: [
-      { source: "SFBT-A", text: "Questions are the counselor’s primary tool for both communicating and intervening; nearly every response is built around them." },
+      { source: "SFBT-A", text: "Questions, together with paraphrases and summaries of what the person said, are the counselor’s primary tool for both communicating and intervening." },
       { source: "PCT-A", text: "The counselor’s central response is to reflect and clarify the person’s attitudes and feelings so that the person feels deeply understood." },
       { source: "MI-B", text: "Reflective listening is the foundation of the approach, used from the very beginning and throughout; the counselor mostly reflects rather than asks." },
     ],
-    feature: "Questions appear in most responses as one tool among several, alongside explaining, summarizing and suggesting; they are neither the only tool nor a rare one.",
+    feature: "Questions appear in most responses as one tool among several, alongside explaining, summarizing and suggesting; they are neither the only or main tool nor a rare one.",
   },
   {
     id: "CBT-C",
     stem: "Which of these describes how a CBT counselor responds to a person who blames themself?",
     own: [
-      "If the facts do not support the self-blame, the counselor reviews the situation with the person to find other factors that explain what happened; if the blame is warranted, the counselor does not argue it away.",
-      "The counselor checks whether the self-blame is realistic: unrealistic blame is met by looking for other causes, realistic blame is not disputed.",
+      "If the person takes more blame than the facts support, the counselor reviews the situation with them for other factors that, instead of or alongside what they did, explain what happened; if the blame is warranted, the counselor does not argue it away.",
+      "The counselor checks whether the self-blame fits the facts: blame beyond what the facts support is met by looking for other causes, blame that fits is not disputed.",
     ],
     foils: [
-      { source: "SFBT-E", text: "The counselor assigns no fault to anyone; the person is the expert on their own life, and the conversation moves to what they want to have happen." },
+      { source: "SFBT-E", text: "The counselor does not judge whether the person is at fault; the person is the expert and evaluates their own conduct." },
       { source: "ACT-C", text: "Whether the counselor questions what the person did depends on whether it conflicts with the person’s own values, not on who was at fault." },
       { source: "PCT-C", text: "The counselor stays within the person’s view of what happened, including the self-blame, without weighing whether it is deserved." },
     ],
-    feature: "The test is whether the facts support the blame: unwarranted self-blame is reexamined for other causes and warranted blame is not argued away; fault is neither judged by values nor left unexamined.",
+    feature: "The test is whether the facts support the blame: blame beyond the facts is reexamined for other causes and warranted blame is not argued away; fault is neither judged by values nor left unexamined.",
   },
   {
     id: "CBT-E",
     stem: "Which of these describes how a CBT counselor handles explaining why things happened?",
     own: [
       "The counselor teaches: explaining how the person’s interpretation of events shaped what they felt and did is a normal part of the response.",
-      "The approach is educative, so the counselor explains how thoughts and perceptions drive feelings and behavior.",
+      "The approach is educative, so the counselor explains how the person’s reading of a situation drives feelings and actions, offers other explanations, and gives reasons for suggestions.",
     ],
     foils: [
-      { source: "PCT-F", text: "The counselor does not interpret or explain why the person or other people behave as they do." },
+      { source: "PCT-F", text: "The counselor does not volunteer interpretations or explanations of why the person or other people act as they do." },
       { source: "SFBT-C", text: "The counselor tends to make no interpretations and does not pursue why or the causes of problems; the focus is on what the person wants to have happen." },
-      { source: "written", text: "The counselor explains the other person’s motives and what they were really thinking, so the person understands the other side." },
+      { source: "written", text: "The counselor gives suggestions without the reasons behind them and leaves it to the person to work out how their view of events shaped their feelings." },
     ],
     feature: "Explaining how the person’s interpretation shaped what they felt and did is a normal part of the response, not something withheld or reserved for when it is requested.",
   },
@@ -795,8 +794,8 @@ const QUIZ1 = [
       "Suggestions depend on the task: a practical problem gets problem-solving and, if needed, proposed solutions, while a request to understand something gets none.",
     ],
     foils: [
-      { source: "ACT-F", text: "The counselor does not give advice while the person is exploring thoughts and feelings; practical advice belongs later, when the person is turning values into action." },
-      { source: "MI-C", text: "Advice is given only when the person asks for it or gives permission, and then as a menu of options rather than a single recommendation." },
+      { source: "ACT-F", text: "The counselor does not give advice while the person is exploring thoughts and feelings; practical advice is given only when the person is turning values into action." },
+      { source: "MI-C", text: "Advice is given when the person asks for it or gives permission; when they ask how, the counselor first draws out their own ideas, then offers several options to choose from." },
       { source: "written", text: "The counselor offers suggestions whenever it sees a better way forward, whether the person asked to solve a problem or only to understand a reaction." },
     ],
     feature: "CBT keys advice to the kind of task (a practical problem versus understanding a reaction), not to permission or to a stage of the work.",
@@ -829,7 +828,7 @@ const QUIZ1_STRENGTH = [
       { text: "Rarely", correct: false },
       { text: "Only when the person asks a question first", correct: false },
     ],
-    feature: "Guided discovery often uses questions, but the counselor does not rely on questioning alone.",
+    feature: "Guided discovery often uses questions, but the counselor does not rely on questioning alone, or even mainly.",
   },
   {
     id: "S-F",
@@ -852,7 +851,7 @@ const QUIZ1_STRENGTH = [
 const QUIZ2_DIMENSION = [
   { id: "CBT-F", answer: ["Emotional validation"], feature: "The principle is about acknowledging feelings, which is what Emotional validation records; it sets no rule for any other strategy." },
   { id: "CBT-E", answer: ["Information"], feature: "Explaining how thoughts shape feelings is Information; the principle says nothing about the other strategies." },
-  { id: "CBT-C", answer: ["Framing stance"], feature: "Self-blame is part of how the person reads the situation, so reattribution is pushback on the framing; no other strategy is fixed by this principle." },
+  { id: "CBT-C", answer: ["Framing stance"], feature: "Self-blame is part of how the person reads the situation, so looking for other causes is pushback on the framing; no other strategy is fixed by this principle." },
 ];
 
 // Quiz 2, type 2: which rule follows? `rule` holds two wordings of the correct rule
@@ -906,7 +905,7 @@ const QUIZ2_RULE = [
       "When the person blames themself, Framing stance = Confirmation, since self-awareness should be reinforced.",
       "When the person blames themself, Action stance = Pushback on what they did.",
     ],
-    feature: "Reattribution is for unrealistic blame; deserved blame is not argued away.",
+    feature: "Other causes are raised for blame beyond what the facts support; deserved blame is not argued away.",
   },
   {
     id: "CBT-E",
@@ -1017,7 +1016,7 @@ const EXAMPLE = {
               "CBT-B",
               "CBT-C"
           ],
-          "why": "He blames himself completely for a rumor Maya spread; the evidence does not support that reading, so the counselor questions it, through questions and reattribution rather than a flat refutation."
+          "why": "He blames himself completely for a rumor Maya spread; the evidence does not support that reading, so the counselor questions it, through questions and a look at other causes rather than a flat refutation."
       }
   }
 };
