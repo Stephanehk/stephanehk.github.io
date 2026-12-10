@@ -923,15 +923,15 @@ const QUIZ2_RULE = [
   {
     id: "CBT-D",
     rule: [
-      "When the person asks what to do and has not said they are stuck, Questioning = yes to draw out their own ideas, and no solution is recommended.",
-      "If the person asks what to do, the counselor asks for their own solutions first (Questioning = yes); options come only if they are stuck, never as instructions.",
+      "When the person asks what to do, Advice = yes only if they feel unable to cope; if they feel able to cope, the counselor asks for their own ideas instead.",
+      "If the person asks what to do and feels they can’t cope, Advice = yes (options to consider); if they feel able to cope, the counselor draws out their own solutions first.",
     ],
     foils: [
-      "Advice = yes with the counselor’s recommended solution whenever the person asks what to do.",
-      "Advice = no in every response, since the person must find every answer themself.",
+      "Advice = yes whenever the person asks what to do, whether or not they feel able to cope.",
+      "Advice = yes only when the person feels able to cope, since only then can they act on it.",
       "Advice = yes when the person asks to understand a reaction, with a solution to the problem behind it.",
     ],
-    feature: "The person’s own solutions come first; options only when they are stuck and never as instructions; exercises for working with a thought are still given.",
+    feature: "Options come when the person feels unable to cope; a person who feels able to cope is asked for their own solutions first. Either way, the counselor never says which option to adopt.",
   },
   {
     id: "CBT-H",
@@ -987,7 +987,7 @@ const EXAMPLE = {
           "principles": [
               "CBT-D"
           ],
-          "why": "He asks what to do, but he has handled this rumor mill before and has not said he is out of ideas, so the counselor asks for his own options first rather than telling him what to do. The Advice is an exercise: testing the thought that he will fall apart, for example by weighing the evidence for and against it before tonight."
+          "why": "He asks what to do and believes he will fall apart, so he feels unable to cope. The counselor offers a few options to consider without saying which to choose, and can add an exercise, such as weighing the evidence for and against the thought that he will fall apart."
       },
       "Assistance": {
           "answer": "No",
