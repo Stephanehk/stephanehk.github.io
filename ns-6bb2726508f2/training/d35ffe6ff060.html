@@ -1383,6 +1383,87 @@ const VIGNETTE_BULLETS = {
 
 </script>
     <script>
+// Slot assignment for a school's main link (training/<school>.html): the page asks Supabase for one of the school's
+// open (group, copy) slots, keeps it with a heartbeat, gives it back when the tab closes, and submits the answers at the
+// end. Server side: supabase_schema.sql. Link pages (training/<hash>/) and debug pages never call this.
+
+// Deployment config: the Supabase project that ran supabase_schema.sql and out/supabase_seed.sql. The publishable key is
+// meant to be public; it can only call the ns_* functions.
+const SLOTS_SUPABASE_URL = "https://fpeeqbyqtbecyifbaomy.supabase.co";
+const SLOTS_SUPABASE_KEY = "sb_publishable_ZvrPkvRspTsCHtsv9gSOpg_fAZmDkUL";
+
+const SLOTS_HEARTBEAT_MS = 30 * 1000;
+
+const Slots = (() => {
+  const storeKey = `ns-slot-${SCHOOL.key}`; // sessionStorage: survives a reload of this tab, not a new tab
+  let token = null;
+  let timer = null;
+  let ended = false; // submitted or released on purpose: no more heartbeats, no release on close
+
+  const configured = () => SLOTS_SUPABASE_URL !== "" && SLOTS_SUPABASE_KEY !== "";
+  function rpc(name, args, opts = {}) {
+    return fetch(`${SLOTS_SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/rpc/${name}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: SLOTS_SUPABASE_KEY },
+      body: JSON.stringify(args),
+      keepalive: !!opts.keepalive,
+    }).then(async (r) => {
+      if (!r.ok) throw new Error(`${name} failed (status ${r.status}): ${await r.text()}`);
+      const text = await r.text();
+      return text ? JSON.parse(text) : null;
+    });
+  }
+  const stored = () => { try { return sessionStorage.getItem(storeKey); } catch (e) { return null; } };
+  const remember = (t) => { try { t ? sessionStorage.setItem(storeKey, t) : sessionStorage.removeItem(storeKey); } catch (e) { /* ignore */ } };
+
+  function beat() {
+    if (!token || ended) return;
+    rpc("ns_heartbeat", { p_token: token, p_prolific_id: state.prolificId || null })
+      .then((s) => { if (s !== "ok") state.log.push({ heartbeat: s, at: new Date().toISOString() }); })
+      .catch(() => { /* transient: the next beat retries, and the lease outlasts several misses */ });
+  }
+  function start() {
+    clearInterval(timer);
+    timer = setInterval(beat, SLOTS_HEARTBEAT_MS);
+  }
+  // Closing the tab, reloading, or navigating away. A keepalive request still goes out after the page is gone.
+  // A reload releases too, and the reloaded page takes the same slot back with the token in sessionStorage.
+  window.addEventListener("pagehide", () => {
+    if (!token || ended) return;
+    clearInterval(timer);
+    rpc("ns_release", { p_token: token, p_reason: "pagehide" }, { keepalive: true }).catch(() => {});
+  });
+  // Back to a page restored from the back-forward cache, or a tab coming back to the foreground: beat at once (the
+  // server re-acquires the slot if nobody else has taken it meanwhile).
+  window.addEventListener("pageshow", (e) => { if (e.persisted && token && !ended) { beat(); start(); } });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") beat(); });
+
+  return {
+    configured,
+    // -> {hash, group, copy, ids, token} or {full: true}; throws on a network or server error.
+    async claim() {
+      const res = await rpc("ns_claim", { p_school: SCHOOL.key, p_prev_token: stored(), p_prolific_id: state.prolificId || null });
+      if (res && res.token) { token = res.token; remember(token); start(); setTimeout(beat, 3000); } // early beat: re-takes the slot if a reload's release landed after this claim
+      return res;
+    },
+    // Screened out or failed the quiz: the slot goes back to the pool.
+    release(reason) {
+      if (!token || ended) return;
+      ended = true; clearInterval(timer); remember(null);
+      rpc("ns_release", { p_token: token, p_reason: reason }, { keepalive: true }).catch(() => {});
+    },
+    // -> "completed" | "lost" | "duplicate"; throws on failure (the caller offers a retry).
+    async submit(payload) {
+      const s = await rpc("ns_submit", { p_token: token, p_payload: payload });
+      ended = true; clearInterval(timer); remember(null);
+      return s;
+    },
+    get token() { return token; },
+  };
+})();
+
+</script>
+    <script>
 const ASSIGNMENT = {"hash": "d35ffe6ff060", "group": 2, "ids": ["200-23", "200-9", "200-365", "200-434", "200-207", "200-729", "200-666", "200-350", "200-611", "200-280"]};
 // The training flow: welcome -> one principle per page -> quiz -> all strategies on one page ->
 // practice example -> main task -> done. Content comes from content_<school>.js, decorations from garden.js.
@@ -2272,11 +2353,15 @@ const MAIN_STEP = 5;
 // A link page (training/<hash>/, built by build.py from assignments.json) defines ASSIGNMENT = {hash, group, ids}: the
 // participant labels exactly those vignettes, in an order shuffled per participant. Without it (the school pages),
 // MAIN_N vignettes are sampled uniformly from VIGNETTE_POOL and the main task is debug-only.
-const ASSIGNED = typeof ASSIGNMENT !== "undefined";
-const MAIN_N = ASSIGNED ? ASSIGNMENT.ids.length : 10;
+// A school's main link (training/<school>.html, not debug) gets its assignment from Supabase at load instead (slots.js,
+// boot() below): one of the school's open (group, copy) slots, picked at random and held until the tab closes.
+const MAIN_LINK = typeof ASSIGNMENT === "undefined" && !DEBUG && typeof Slots !== "undefined";
+let assignment = typeof ASSIGNMENT !== "undefined" ? ASSIGNMENT : null;
+let ASSIGNED = !!assignment;
+let MAIN_N = ASSIGNED ? assignment.ids.length : 10;
 const poolById = Object.fromEntries(VIGNETTE_POOL.map((v) => [v.id, v]));
 function sampleMain() {
-  let ids = ASSIGNED ? [...ASSIGNMENT.ids] : VIGNETTE_POOL.map((v) => v.id);
+  let ids = ASSIGNED ? [...assignment.ids] : VIGNETTE_POOL.map((v) => v.id);
   if (!ASSIGNED && ids.some((id) => BULLETS[id])) ids = ids.filter((id) => BULLETS[id]); // debug sample: only vignettes cut to bullets
   for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
   state.mainIds = ids.slice(0, MAIN_N);
@@ -2346,7 +2431,7 @@ function renderMainItem(vi, si) {
   card.appendChild(split);
   const back = button("← Back", true);
   back.addEventListener("click", () => go(si <= N_TACTICS ? `mm:${vi}` : `mi:${vi}:${si - 1}`));
-  const next = button("Next →");
+  const next = button(MAIN_LINK && lastS && lastV ? "Submit answers" : "Next →");
   next.disabled = !picked;
   next.addEventListener("click", () => { if (!picked) return; answers[st.name] = picked; save(); onNext(); });
   const n = nav(back, el("span", "spacer"), next);
@@ -2358,10 +2443,12 @@ function renderMainItem(vi, si) {
 // ---------------------------------------------------------------------------
 // End screens.
 
-function exportText() {
-  return JSON.stringify({ school: SCHOOL.key, assignment: ASSIGNED ? { hash: ASSIGNMENT.hash, group: ASSIGNMENT.group } : null, prolificId: state.prolificId, priorKnowledge: state.priorKnowledge, startedAt: state.startedAt, finishedAt: new Date().toISOString(),
-    q1: state.q1, example: state.example, written: state.written, mainIds: state.mainIds, main: state.main }, null, 1);
+function exportData() {
+  return { school: SCHOOL.key, assignment: ASSIGNED ? { hash: assignment.hash, group: assignment.group, copy: assignment.copy } : null, prolificId: state.prolificId, priorKnowledge: state.priorKnowledge, startedAt: state.startedAt, finishedAt: new Date().toISOString(),
+    q1: state.q1, example: state.example, written: state.written, mainIds: state.mainIds, main: state.main, log: state.log,
+    q1Score: quizScore(state.q1, Q1_ITEMS), q1Total: Q1_ITEMS.length, q1PassShare: THRESHOLDS.passShare, userAgent: navigator.userAgent };
 }
+function exportText() { return JSON.stringify(exportData(), null, 1); }
 
 function renderDone() {
   screen({ step: STEPS.length - 1, frac: 1 });
@@ -2369,6 +2456,7 @@ function renderDone() {
   const body = el("div", "survey-card-body");
   body.appendChild(luckyBee("party"));
   const didMain = Object.keys(state.main).length > 0;
+  if (MAIN_LINK) { card.appendChild(body); bodyEl.appendChild(card); return submitAnswers(body); }
   body.appendChild(el("p", "survey-signpost-text", didMain ? "All done. Thank you for taking part." : `Training complete. The main task comes next: you will read situations and say how a ${SCHOOL.short} counselor would respond.`));
   body.appendChild(el("p", "survey-signpost-sub", `Principles quiz: ${quizScore(state.q1, Q1_ITEMS)} of ${Q1_ITEMS.length}.`));
   const ta = el("textarea", "export"); ta.readOnly = true; ta.value = exportText();
@@ -2381,7 +2469,30 @@ function renderDone() {
   bodyEl.appendChild(card);
 }
 
+// Main link: send the answers (which also closes the slot for good), with a retry if the request fails.
+function submitAnswers(body) {
+  const status = el("p", "survey-signpost-text", "Saving your answers…");
+  const warning = luckyWarning();
+  const retry = button("Try again"); retry.hidden = true;
+  body.append(status, warning.node, nav(retry));
+  const attempt = () => {
+    retry.hidden = true; warning.hide(); status.textContent = "Saving your answers…";
+    Slots.submit(exportData()).then((s) => {
+      state.submitted = s;
+      status.textContent = "All done. Your answers are saved. Thank you for taking part.";
+    }).catch((e) => {
+      status.textContent = "Your answers could not be saved yet.";
+      warning.show("Please check your internet connection and press Try again. Do not close this tab until your answers are saved.");
+      retry.hidden = false;
+      state.log.push({ submitError: String(e), at: new Date().toISOString() });
+    });
+  };
+  retry.addEventListener("click", attempt);
+  attempt();
+}
+
 function renderExit() {
+  if (MAIN_LINK) Slots.release("exit");
   screen({ step: STEPS.length - 1, frac: 1 });
   const card = el("section", "card survey-card survey-card--signpost");
   const body = el("div", "survey-card-body");
@@ -2432,10 +2543,37 @@ function render() {
   }
 }
 
-render();
+// Main link: claim a slot before the first screen. Everything else renders at once.
+function slotMessage(text, sub, retry) {
+  screen({ step: 0, frac: 0 });
+  const card = el("section", "card survey-card survey-card--signpost");
+  const body = el("div", "survey-card-body");
+  body.appendChild(el("p", "survey-signpost-text", text));
+  if (sub) body.appendChild(el("p", "survey-signpost-sub", sub));
+  card.appendChild(body);
+  if (retry) { const b = button("Try again"); b.addEventListener("click", boot); card.appendChild(nav(b)); }
+  bodyEl.appendChild(card);
+}
+async function boot() {
+  if (!MAIN_LINK) return render();
+  if (!Slots.configured()) return slotMessage("This study is not open yet.", "The assignment server is not configured.");
+  slotMessage("Loading the study…");
+  let res;
+  try {
+    res = await Slots.claim();
+  } catch (e) {
+    console.error(e);
+    return slotMessage("The study could not load.", "Please check your internet connection and try again.", true);
+  }
+  if (res.full) return slotMessage("All places in this study are taken at the moment.", "Please try again in a few minutes. If places are still full, please return the study.", true);
+  if (!res.ids.every((id) => poolById[id])) return slotMessage("The study could not load.", "Please contact the researchers.");
+  assignment = { hash: res.hash, group: res.group, copy: res.copy, ids: res.ids };
+  ASSIGNED = true; MAIN_N = assignment.ids.length;
+  render();
+}
+boot();
 
 </script>
   </body>
 </html>
-
 {% endraw %}
