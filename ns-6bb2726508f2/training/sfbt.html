@@ -2412,7 +2412,7 @@ const MAIN_STEP = 5;
 const MAIN_LINK = typeof ASSIGNMENT === "undefined" && !DEBUG && typeof Slots !== "undefined";
 let assignment = typeof ASSIGNMENT !== "undefined" ? ASSIGNMENT : null;
 let ASSIGNED = !!assignment;
-let MAIN_N = ASSIGNED ? assignment.ids.length : 10;
+let MAIN_N = ASSIGNED ? assignment.ids.length : 8;
 const poolById = Object.fromEntries(VIGNETTE_POOL.map((v) => [v.id, v]));
 function sampleMain() {
   let ids = ASSIGNED ? [...assignment.ids] : VIGNETTE_POOL.map((v) => v.id);
