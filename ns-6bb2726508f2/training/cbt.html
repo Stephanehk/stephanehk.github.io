@@ -1486,6 +1486,9 @@ const STEPS = ["Welcome", "Principles", "Quiz", "Strategies", "Example", "Main t
 // Debug mode (skip buttons, continue past a failed quiz): ?debug or a /debug path.
 const DEBUG = new URLSearchParams(window.location.search).has("debug") || /\/debug(\/|\/index\.html)?$/.test(window.location.pathname);
 
+// Prolific completion code shown after a successful submit (user, 2026-12-14). Same code for every school.
+const COMPLETION_CODE = ""; // TODO: the study's Prolific completion code; while empty the old thank-you text is shown
+
 const state = {
   screen: "consent",
   priorKnowledge: null, // screener answer: "yes" or "no"
@@ -1567,7 +1570,9 @@ function nav(...buttons) {
   n.append(...buttons);
   return n;
 }
+let speechEpoch = 0; // bumped when leaving a screen, so speech cancelled by navigation never counts as finished
 function go(key) {
+  speechEpoch++;
   if ("speechSynthesis" in window) window.speechSynthesis.cancel(); // stop any read-aloud when leaving a screen
   state.screen = key;
   save();
@@ -1736,8 +1741,7 @@ function renderIntroQuiz() {
 }
 
 // One principle per page, with its example (when the school has one) shown in full.
-const CARD_WAIT_MS = 8000;
-const listened = new Set(); // principle pages whose example has been played
+const listened = new Set(); // principle pages whose example has been played to the end
 // A message that pops up at the top of the page and fades after a few seconds.
 function flashMessage(text) {
   document.querySelectorAll(".flash-message").forEach((n) => n.remove());
@@ -1765,7 +1769,7 @@ function renderCards(k) {
     if (m) {
       // Read aloud in two voices, without the "Person:" / "Counselor:" labels or the quotation marks.
       const spoken = (line) => line.replace(/^\w+: /, "").replace(/[“”]/g, "");
-      const control = speakControl([{ text: spoken(m[1]), speaker: 1 }, { text: spoken(m[2]), speaker: 0 }], "Listen to the example", () => { listened.add(k); listen.classList.remove("speak-button--attention"); });
+      const control = speakControl([{ text: spoken(m[1]), speaker: 1 }, { text: spoken(m[2]), speaker: 0 }], "Listen to the example", () => { listen.classList.remove("speak-button--attention"); }, () => { listened.add(k); });
       listen = control.querySelector(".speak-button");
       ex.appendChild(control);
     }
@@ -1774,12 +1778,13 @@ function renderCards(k) {
   card.appendChild(body);
   const back = button("← Back", true);
   back.addEventListener("click", () => go(k === 0 ? "introquiz" : `cards:${k - 1}`));
-  // Next waits CARD_WAIT_MS, and with an example that can be read aloud it also requires listening first.
+  // With an example that can be read aloud (user, 2026-12-14), Next requires the audio to have played to the end.
+  // If the browser cannot speak (button hidden, or disabled after a speech error) Next works at once.
   const mustListen = () => listen && !listen.hidden && !listen.disabled && !listened.has(k);
-  const next = timedButton("Next →", `cards:${k}`, CARD_WAIT_MS);
+  const next = button("Next →");
   next.addEventListener("click", () => {
     if (mustListen()) {
-      flashMessage("Please listen to the example to continue");
+      flashMessage(listen.classList.contains("speak-button--on") ? "Please listen to the end of the example to continue" : "Please listen to the example to continue");
       listen.classList.remove("speak-button--attention"); void listen.offsetWidth; listen.classList.add("speak-button--attention");
       return;
     }
@@ -2109,7 +2114,7 @@ function vignetteBox(v = EXAMPLE) {
 }
 
 const MIN_WRITE_CHARS = 30;
-const heardSituations = new Set(); // vignettes whose situation has been played on the writing page
+const heardSituations = new Set(); // vignettes whose situation has been played to the end on the writing page
 // The participant writes their own response to the person before labeling. Pasting and dropping text are blocked.
 function writeScreen({ v, step, frac, eyebrow, onBack, onNext }) {
   screen({ step, frac });
@@ -2117,8 +2122,9 @@ function writeScreen({ v, step, frac, eyebrow, onBack, onNext }) {
   if (eyebrow) card.appendChild(el("div", "card-eyebrow", eyebrow));
   const split = el("div", "survey-card-body survey-card-body--split");
   const left = vignetteBox(v);
-  // Next requires listening to the situation first (user, 2026-11-25), as the principle pages do for their examples.
-  const control = speakControl(vignetteSpeech(v), undefined, () => { heardSituations.add(v.id); listen.classList.remove("speak-button--attention"); });
+  // Next requires the situation's audio to have played to the end (user, 2026-11-25; to the end since 2026-12-14),
+  // as the principle pages do for their examples.
+  const control = speakControl(vignetteSpeech(v), undefined, () => { listen.classList.remove("speak-button--attention"); }, () => { heardSituations.add(v.id); });
   const listen = control.querySelector(".speak-button");
   const mustListen = () => !listen.hidden && !listen.disabled && !heardSituations.has(v.id);
   left.appendChild(control);
@@ -2141,7 +2147,7 @@ function writeScreen({ v, step, frac, eyebrow, onBack, onNext }) {
   next.addEventListener("click", () => {
     if (!enough()) return;
     if (mustListen()) {
-      flashMessage("Please listen to the situation to continue");
+      flashMessage(listen.classList.contains("speak-button--on") ? "Please listen to the end of the situation to continue" : "Please listen to the situation to continue");
       listen.classList.remove("speak-button--attention"); void listen.offsetWidth; listen.classList.add("speak-button--attention");
       return;
     }
@@ -2238,9 +2244,9 @@ function renderExampleIntro() {
 }
 
 // Microphone button with a "Click to listen" caption.
-function speakControl(text, label, onStart) {
+function speakControl(text, label, onStart, onDone) {
   const wrap = el("div", "speak-control");
-  wrap.append(speakButton(text, label, onStart), el("span", "speak-caption", "Click to listen"));
+  wrap.append(speakButton(text, label, onStart, onDone), el("span", "speak-caption", "Click to listen"));
   return wrap;
 }
 // The most natural-sounding English voice the browser offers. Browsers ship both old robotic voices and newer neural
@@ -2268,7 +2274,8 @@ if ("speechSynthesis" in window) window.speechSynthesis.getVoices(); // voices l
 
 // Microphone button that reads `parts` aloud with the browser's speech synthesis; click again to stop. A part is a
 // sentence, or {text, speaker: 0|1} for a two-person exchange read in two voices.
-function speakButton(parts, label = "Listen to the situation", onStart = null) {
+// `onDone` runs only when the last part finishes playing, not when the reading is stopped or interrupted.
+function speakButton(parts, label = "Listen to the situation", onStart = null, onDone = null) {
   const b = el("button", "speak-button");
   b.type = "button";
   b.title = label;
@@ -2276,9 +2283,11 @@ function speakButton(parts, label = "Listen to the situation", onStart = null) {
   b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4z" fill="currentColor"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   if (!("speechSynthesis" in window)) { b.hidden = true; return b; }
   let speaking = false;
-  const stop = () => { window.speechSynthesis.cancel(); speaking = false; b.classList.remove("speak-button--on"); };
+  let run = 0; // bumped on every start and stop, so a stale utterance's end event is ignored
+  const stop = () => { run++; window.speechSynthesis.cancel(); speaking = false; b.classList.remove("speak-button--on"); };
   b.addEventListener("click", () => {
     if (speaking) return stop();
+    const myRun = ++run, myEpoch = speechEpoch;
     if (onStart) onStart();
     window.speechSynthesis.cancel();
     const twoVoices = parts.some((x) => typeof x !== "string");
@@ -2291,7 +2300,7 @@ function speakButton(parts, label = "Listen to the situation", onStart = null) {
       const u = new SpeechSynthesisUtterance(text);
       if (voice) { u.voice = voice; u.lang = voice.lang; }
       u.rate = 1; u.pitch = pitch;
-      if (k === parts.length - 1) u.onend = stop;
+      if (k === parts.length - 1) u.onend = () => { if (myRun !== run || myEpoch !== speechEpoch) return; if (onDone) onDone(); stop(); };
       u.onerror = (e) => { if (e.error === "canceled" || e.error === "interrupted") return; stop(); b.disabled = true; b.title = "Speech is not available in this browser"; b.setAttribute("aria-label", b.title); };
       window.speechSynthesis.speak(u);
     });
@@ -2533,7 +2542,7 @@ function submitAnswers(body) {
     retry.hidden = true; warning.hide(); status.textContent = "Saving your answers…";
     Slots.submit(exportData()).then((s) => {
       state.submitted = s;
-      status.textContent = "All done. Your answers are saved. Thank you for taking part.";
+      status.textContent = COMPLETION_CODE ? `Thanks for taking our study! Your completion code is ${COMPLETION_CODE}.` : "All done. Your answers are saved. Thank you for taking part.";
     }).catch((e) => {
       status.textContent = "Your answers could not be saved yet.";
       warning.show("Please check your internet connection and press Try again. Do not close this tab until your answers are saved.");
