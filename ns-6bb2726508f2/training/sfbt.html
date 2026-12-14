@@ -308,6 +308,9 @@ body:has(.lucky-garden) .survey-card { background: var(--surface); }
 .consent-label { font-weight: 600; font-size: 15px; color: var(--ink); }
 .consent-input { height: 46px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 10px; background: var(--surface-strong); color: var(--ink); font: inherit; font-size: 16px; }
 .consent-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.background-field { width: min(760px, 100%); }
+.background-field .consent-label { font-weight: 500; line-height: 1.45; }
+.background-input { height: auto; min-height: 84px; padding: 10px 12px; resize: vertical; line-height: 1.4; }
 .consent-pdf { width: min(760px, 100%); height: 520px; border: 1px solid var(--rule-strong); border-radius: 12px; background: var(--surface-strong); }
 
 /* All principles / all strategies on one page. */
@@ -1477,6 +1480,8 @@ const DEBUG = new URLSearchParams(window.location.search).has("debug") || /\/deb
 const state = {
   screen: "consent",
   priorKnowledge: null, // screener answer: "yes" or "no"
+  license: "", // background question: license title and state(s), or "Not licensed"
+  approachTraining: "", // background question: therapeutic approaches with formal training
   prolificId: new URLSearchParams(window.location.search).get("PROLIFIC_PID") || "", // Prolific can pass it in the study URL
   critters: 0,
   q1: { attempt: 1, answers: {} }, // answers: item id -> {picked, correct, source, attempt}
@@ -1614,8 +1619,47 @@ function renderConsent() {
   const sync = () => { state.prolificId = input.value.trim(); next.disabled = state.prolificId.length === 0; };
   input.addEventListener("input", sync);
   sync();
-  next.addEventListener("click", () => { if (state.prolificId) { state.log.push({ consent: new Date().toISOString() }); go("welcome"); } });
+  next.addEventListener("click", () => { if (state.prolificId) { state.log.push({ consent: new Date().toISOString() }); go("background"); } });
   card.appendChild(nav(next));
+  bodyEl.appendChild(card);
+}
+
+// Background questions (user, 2026-12-14): license and formal training in therapeutic approaches. Both required, free text.
+function renderBackground() {
+  screen({ step: 0, frac: 0 });
+  const card = el("section", "card survey-card survey-card--signpost");
+  const body = el("div", "survey-card-body");
+  const questions = [
+    { key: "license", id: "licenseInput",
+      text: "What type of mental health license do you currently hold, and in which state(s)? Please give the full license title (e.g., Licensed Professional Counselor, Licensed Psychologist) and state. If you are not currently licensed, write “Not licensed”." },
+    { key: "approachTraining", id: "approachTrainingInput",
+      text: "Which therapeutic approaches (e.g., CBT, MI, PCT) have you received formal training in (coursework, certification, or supervised clinical practice)?" },
+  ];
+  const next = button("Next →");
+  const inputs = questions.map((q) => {
+    const field = el("div", "consent-field background-field");
+    const label = el("label", "consent-label", q.text);
+    label.setAttribute("for", q.id);
+    const input = el("textarea", "consent-input background-input");
+    input.id = q.id; input.rows = 3; input.value = state[q.key];
+    field.append(label, input);
+    body.appendChild(field);
+    return [q.key, input];
+  });
+  card.appendChild(body);
+  const sync = () => {
+    for (const [key, input] of inputs) state[key] = input.value.trim();
+    next.disabled = inputs.some(([key]) => state[key].length === 0);
+  };
+  inputs.forEach(([, input]) => input.addEventListener("input", sync));
+  sync();
+  next.addEventListener("click", () => {
+    if (next.disabled) return;
+    state.log.push({ background: new Date().toISOString() });
+    go("welcome");
+  });
+  const back = button("← Back", true); back.addEventListener("click", () => go("consent"));
+  card.appendChild(nav(back, el("span", "spacer"), next));
   bodyEl.appendChild(card);
 }
 
@@ -1634,7 +1678,7 @@ function renderWelcome() {
     step: 0, frac: 0,
     text: `Welcome! In this study you will demonstrate how a counselor trained in ${SCHOOL.name} (${SCHOOL.short}) would respond to someone who asks about an interpersonal conflict.`,
     extra,
-    back: () => go("consent"),
+    back: () => go("background"),
     next: () => go("prior"),
     nextLabel: "Start →",
   });
@@ -2445,7 +2489,7 @@ function renderMainItem(vi, si) {
 // End screens.
 
 function exportData() {
-  return { school: SCHOOL.key, assignment: ASSIGNED ? { hash: assignment.hash, group: assignment.group, copy: assignment.copy } : null, prolificId: state.prolificId, priorKnowledge: state.priorKnowledge, startedAt: state.startedAt, finishedAt: new Date().toISOString(),
+  return { school: SCHOOL.key, assignment: ASSIGNED ? { hash: assignment.hash, group: assignment.group, copy: assignment.copy } : null, prolificId: state.prolificId, license: state.license, approachTraining: state.approachTraining, priorKnowledge: state.priorKnowledge, startedAt: state.startedAt, finishedAt: new Date().toISOString(),
     q1: state.q1, example: state.example, written: state.written, mainIds: state.mainIds, main: state.main, log: state.log,
     q1Score: quizScore(state.q1, Q1_ITEMS), q1Total: Q1_ITEMS.length, q1PassShare: THRESHOLDS.passShare, userAgent: navigator.userAgent };
 }
@@ -2520,6 +2564,7 @@ function render() {
   const j = Number(arg2);
   switch (kind) {
     case "consent": return renderConsent();
+    case "background": return renderBackground();
     case "welcome": return renderWelcome();
     case "prior": return renderPrior();
     case "apply": return renderApply();
@@ -2577,4 +2622,5 @@ boot();
 </script>
   </body>
 </html>
+
 {% endraw %}
