@@ -1408,8 +1408,12 @@ const SLOTS_SUPABASE_KEY = "sb_publishable_ZvrPkvRspTsCHtsv9gSOpg_fAZmDkUL";
 
 const SLOTS_HEARTBEAT_MS = 30 * 1000;
 
+// The slot pool to claim from: the school's key, or SLOT_POOL when the page sets one (a pilot pool such as
+// "cbt-pilot", whose rows in ns_slots carry that value as their school; see "pilots" in assignments.json).
+const SLOT_POOL_KEY = typeof SLOT_POOL !== "undefined" ? SLOT_POOL : SCHOOL.key;
+
 const Slots = (() => {
-  const storeKey = `ns-slot-${SCHOOL.key}`; // sessionStorage: survives a reload of this tab, not a new tab
+  const storeKey = `ns-slot-${SLOT_POOL_KEY}`; // sessionStorage: survives a reload of this tab, not a new tab
   let token = null;
   let timer = null;
   let ended = false; // submitted or released on purpose: no more heartbeats, no release on close
@@ -1456,7 +1460,7 @@ const Slots = (() => {
     configured,
     // -> {hash, group, copy, ids, token} or {full: true}; throws on a network or server error.
     async claim() {
-      const res = await rpc("ns_claim", { p_school: SCHOOL.key, p_prev_token: stored(), p_prolific_id: state.prolificId || null });
+      const res = await rpc("ns_claim", { p_school: SLOT_POOL_KEY, p_prev_token: stored(), p_prolific_id: state.prolificId || null });
       if (res && res.token) { token = res.token; remember(token); start(); setTimeout(beat, 3000); } // early beat: re-takes the slot if a reload's release landed after this claim
       return res;
     },
@@ -2513,7 +2517,7 @@ function renderMainItem(vi, si) {
 // End screens.
 
 function exportData() {
-  return { school: SCHOOL.key, assignment: ASSIGNED ? { hash: assignment.hash, group: assignment.group, copy: assignment.copy } : null, prolificId: state.prolificId, license: state.license, approachTraining: state.approachTraining, priorKnowledge: state.priorKnowledge, startedAt: state.startedAt, finishedAt: new Date().toISOString(),
+  return { school: SCHOOL.key, slotPool: typeof SLOT_POOL_KEY !== "undefined" ? SLOT_POOL_KEY : null, assignment: ASSIGNED ? { hash: assignment.hash, group: assignment.group, copy: assignment.copy } : null, prolificId: state.prolificId, license: state.license, approachTraining: state.approachTraining, priorKnowledge: state.priorKnowledge, startedAt: state.startedAt, finishedAt: new Date().toISOString(),
     q1: state.q1, example: state.example, written: state.written, mainIds: state.mainIds, main: state.main, log: state.log,
     q1Score: quizScore(state.q1, Q1_ITEMS), q1Total: Q1_ITEMS.length, q1PassShare: THRESHOLDS.passShare, userAgent: navigator.userAgent };
 }
