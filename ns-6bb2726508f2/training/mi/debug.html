@@ -1473,10 +1473,12 @@ const DEBUG = new URLSearchParams(window.location.search).has("debug") || /\/deb
 
 // Prolific completion code shown after a successful submit (user, 2026-12-14). Same code for every school.
 const COMPLETION_CODE = "C4C4AYIW"; // while empty the old thank-you text is shown
-// Prolific screen-out code (user, 2026-12-14), shown on both screen-outs: answering No to "Have you learned about X
-// before?" and failing the principles quiz on the retake.
+// Prolific screen-out codes (user, 2026-12-14): failing the principles quiz on the retake, and answering No to
+// "Have you learned about X before?" (its own code).
 const SCREEN_OUT_CODE = "C7SEUM8Y";
-const SCREEN_OUT_TEXT = `Thank you for your time. The study ends here. Your screen-out code is ${SCREEN_OUT_CODE}.`;
+const NO_PRIOR_CODE = "CCMVWGXT";
+const screenOutText = (code) => `Thank you for your time. The study ends here. Your screen-out code is ${code}.`;
+const SCREEN_OUT_TEXT = screenOutText(SCREEN_OUT_CODE);
 
 const state = {
   screen: "consent",
@@ -1695,7 +1697,7 @@ function renderPrior() {
   body.appendChild(el("p", "survey-signpost-text", `Have you learned about ${SCHOOL.name} (${SCHOOL.short}) before?`));
   card.appendChild(body);
   const back = button("← Back", true); back.addEventListener("click", () => go("welcome"));
-  const answer = (yes) => () => { state.priorKnowledge = yes ? "yes" : "no"; state.log.push({ priorKnowledge: state.priorKnowledge, at: new Date().toISOString() }); go(yes ? "apply" : "exit"); };
+  const answer = (yes) => () => { state.priorKnowledge = yes ? "yes" : "no"; state.log.push({ priorKnowledge: state.priorKnowledge, at: new Date().toISOString() }); if (!yes) state.exitReason = "noPrior"; go(yes ? "apply" : "exit"); };
   const no = button("No"); no.addEventListener("click", answer(false));
   const yes = button("Yes"); yes.addEventListener("click", answer(true));
   card.appendChild(nav(back, el("span", "spacer"), no, yes));
@@ -1966,7 +1968,7 @@ function renderQ1Result() {
     passLabel: "Nice job!",
     onPass: () => go("dims:0"),
     onRetake: () => { state.q1.attempt = 2; go("q1:0"); },
-    onExit: () => go("exit"),
+    onExit: () => { state.exitReason = "quiz"; go("exit"); },
   });
 }
 
@@ -2549,7 +2551,7 @@ function renderExit() {
   const card = el("section", "card survey-card survey-card--signpost");
   const body = el("div", "survey-card-body");
   body.appendChild(luckyBee("sad"));
-  body.appendChild(el("p", "survey-signpost-text", SCREEN_OUT_TEXT));
+  body.appendChild(el("p", "survey-signpost-text", screenOutText(state.exitReason === "noPrior" ? NO_PRIOR_CODE : SCREEN_OUT_CODE)));
   card.appendChild(body);
   // Start over only in debug: otherwise a screened-out participant could go back and answer differently.
   if (DEBUG) { const reset = button("Start over (debug)", true); reset.addEventListener("click", resetAll); card.appendChild(nav(reset)); }
