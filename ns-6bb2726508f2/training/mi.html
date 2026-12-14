@@ -1472,7 +1472,11 @@ const STEPS = ["Welcome", "Principles", "Quiz", "Strategies", "Example", "Main t
 const DEBUG = new URLSearchParams(window.location.search).has("debug") || /\/debug(\/|\/index\.html)?$/.test(window.location.pathname);
 
 // Prolific completion code shown after a successful submit (user, 2026-12-14). Same code for every school.
-const COMPLETION_CODE = ""; // TODO: the study's Prolific completion code; while empty the old thank-you text is shown
+const COMPLETION_CODE = "C4C4AYIW"; // while empty the old thank-you text is shown
+// Prolific screen-out code (user, 2026-12-14), shown on both screen-outs: answering No to "Have you learned about X
+// before?" and failing the principles quiz on the retake.
+const SCREEN_OUT_CODE = "C7SEUM8Y";
+const SCREEN_OUT_TEXT = `Thank you for your time. The study ends here. Your screen-out code is ${SCREEN_OUT_CODE}.`;
 
 const state = {
   screen: "consent",
@@ -1927,7 +1931,7 @@ function resultScreen({ step, score, total, outcome, passLabel, onPass, onRetake
   body.appendChild(sc);
   body.appendChild(el("p", "survey-signpost-text", outcome === "pass" ? passLabel : outcome === "retake"
     ? "Not quite there. Let’s go through the questions you missed once more."
-    : "Thank you for your time. The study ends here."));
+    : SCREEN_OUT_TEXT));
   card.appendChild(body);
   const buttons = [];
   if (outcome === "pass") { const n = button("Next →"); n.addEventListener("click", onPass); buttons.push(n); }
@@ -2545,7 +2549,7 @@ function renderExit() {
   const card = el("section", "card survey-card survey-card--signpost");
   const body = el("div", "survey-card-body");
   body.appendChild(luckyBee("sad"));
-  body.appendChild(el("p", "survey-signpost-text", "Thank you for your time. The study ends here."));
+  body.appendChild(el("p", "survey-signpost-text", SCREEN_OUT_TEXT));
   card.appendChild(body);
   // Start over only in debug: otherwise a screened-out participant could go back and answer differently.
   if (DEBUG) { const reset = button("Start over (debug)", true); reset.addEventListener("click", resetAll); card.appendChild(nav(reset)); }
