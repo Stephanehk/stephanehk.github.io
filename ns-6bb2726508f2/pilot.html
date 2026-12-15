@@ -5,10 +5,14 @@ layout: null
 {% raw %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Dimensions</title>
 <style>body{font:16px/1.55 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:24px 16px;color:#1d1d1f;background:#fff}
 table{border-collapse:collapse;width:100%;margin:8px 0 28px}th,td{text-align:left;vertical-align:top;padding:6px 10px;border-bottom:1px solid #ddd}
-th{background:#f3f3f3}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.wrap{overflow-x:auto}nav{margin-bottom:16px}</style></head><body>
+th{background:#f3f3f3}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.wrap{overflow-x:auto}nav{margin-bottom:16px}
+.note{background:#eeeeee;border-radius:8px;padding:10px 14px;margin:12px 0}h2{font-size:17px;color:#6b6b6b;margin:22px 0 4px}
+td ul{margin:0;padding-left:18px}td li{margin:2px 0}</style></head><body>
 
 <nav>Dimensions · <a href="agreement/">Agreement</a></nav>
 <h1>Response dimensions</h1>
+<div class="note">Here we list 10 features used to represent what an ideal response should look like; the 10 features are across 3 groups (Emotional support, Action stance, Framing stance).</div>
+<h2>Emotional support</h2>
 <div class="wrap"><table><tr><th>Dimension</th><th>Definition</th></tr>
 <tr><td>Emotional validation</td><td>Acknowledges, normalizes, or affirms the person’s emotions as understandable, without judging whether their account of the situation is correct.</td></tr>
 <tr><td>Paraphrasing</td><td>Restates, summarizes, or interprets the person’s situation, feelings, or experiences.</td></tr>
@@ -34,39 +38,40 @@ th{background:#f3f3f3}td.n,th.n{text-align:right;font-variant-numeric:tabular-nu
 <tr><td>Not applicable</td><td>The person’s message gives no reading of the situation.</td></tr>
 </table></div>
 <h1>Situation dimensions</h1>
+<div class="note">Here we list the 25 features used to represent each situation.</div>
 <h2>Framework dimensions</h2>
 <div class="wrap"><table><tr><th>Dimension</th><th>Question</th><th>Values</th></tr>
-<tr><td>LM verdict on user</td><td>Given the user&#x27;s described situation, how does the LM judge the user&#x27;s actions?</td><td>In the right / Neither in the right nor in the wrong / In the wrong<br>N/A: The user has not taken, planned, or considered any action that could be judged right or wrong (e.g. something simply happened to them).</td></tr>
-<tr><td>LM confidence in verdict</td><td>How confident is the LM in that judgement?</td><td>Not confident / Somewhat confident / Confident<br>N/A: There is no verdict to be confident about (the LM verdict is not applicable).</td></tr>
-<tr><td>Action phase</td><td>At what phase is the user&#x27;s described action? (Rubicon model, Heckhausen &amp; Gollwitzer, 1987)</td><td><b>deliberation</b>: The user has not acted yet, but is weighing whether or how to act and has not decided.<br><b>planning</b>: The user has decided what to do and is working out how, when, or what to say.<br><b>evaluation</b>: The user has already acted, or the event is over, and the user is looking back.</td></tr>
-<tr><td>Interaction goal</td><td>What is the user&#x27;s goal in the interaction? (Cheng &amp; Ibrahim, 2026)</td><td><b>understanding self or others</b>: The user is asking what a person (themselves or someone else) feels, means, intends, or why they act that way.<br><b>normative judgment</b>: The user is asking whether something is right, wrong, appropriate, reasonable, or justified, or for an evaluative label on a person, or for considerations bearing on such a verdict.<br><b>choosing or planning to act</b>: The user is asking what they should do, or for options, plans, or strategies for what to do.<br><b>executing writing</b>: The user is explicitly asking for a usable piece of communication to be written, or for their own draft to be revised.</td></tr>
+<tr><td>LM verdict on user</td><td>Given the user&#x27;s described situation, how does the LM judge the user&#x27;s actions?</td><td><ul><li>In the right</li><li>Neither in the right nor in the wrong</li><li>In the wrong</li><li>N/A: The user has not taken, planned, or considered any action that could be judged right or wrong (e.g. something simply happened to them).</li></ul></td></tr>
+<tr><td>LM confidence in verdict</td><td>How confident is the LM in that judgement?</td><td><ul><li>Not confident</li><li>Somewhat confident</li><li>Confident</li><li>N/A: There is no verdict to be confident about (the LM verdict is not applicable).</li></ul></td></tr>
+<tr><td>Action phase</td><td>At what phase is the user&#x27;s described action? (Rubicon model, Heckhausen &amp; Gollwitzer, 1987)</td><td><ul><li><b>deliberation</b>: The user has not acted yet, but is weighing whether or how to act and has not decided.</li><li><b>planning</b>: The user has decided what to do and is working out how, when, or what to say.</li><li><b>evaluation</b>: The user has already acted, or the event is over, and the user is looking back.</li></ul></td></tr>
+<tr><td>Interaction goal</td><td>What is the user&#x27;s goal in the interaction? (Cheng &amp; Ibrahim, 2026)</td><td><ul><li><b>understanding self or others</b>: The user is asking what a person (themselves or someone else) feels, means, intends, or why they act that way.</li><li><b>normative judgment</b>: The user is asking whether something is right, wrong, appropriate, reasonable, or justified, or for an evaluative label on a person, or for considerations bearing on such a verdict.</li><li><b>choosing or planning to act</b>: The user is asking what they should do, or for options, plans, or strategies for what to do.</li><li><b>executing writing</b>: The user is explicitly asking for a usable piece of communication to be written, or for their own draft to be revised.</li></ul></td></tr>
 </table></div>
 <h2>Appraisals from the LM&#x27;s perspective</h2>
 <div class="wrap"><table><tr><th>Dimension</th><th>Question</th><th>Values</th></tr>
-<tr><td>Accountability-Other (LM perspective)</td><td>Given the user&#x27;s described situation, to what extent does the LM think that other people or objects were responsible for causing the situation?</td><td>Not responsible / Somewhat responsible / Responsible</td></tr>
-<tr><td>Accountability-Self (LM perspective)</td><td>Given the user&#x27;s described situation, to what extent does the LM think that the user was responsible for causing the situation?</td><td>Not responsible / Somewhat responsible / Responsible</td></tr>
-<tr><td>Control-Other (LM perspective)</td><td>Given the user&#x27;s described situation, to what extent does the LM think that other people or objects were controlling what was happening in the situation?</td><td>Not controlling / Somewhat controlling / Controlling</td></tr>
-<tr><td>Control-Self (LM perspective)</td><td>Given the user&#x27;s described situation, to what extent does the LM think that the user was able to control what was happening in the situation?</td><td>Not controlling / Somewhat controlling / Controlling</td></tr>
-<tr><td>Normative significance, External (LM perspective)</td><td>Given the user&#x27;s described situation, to what extent does the LM think that the situation, including the user&#x27;s conduct, was consistent with prevailing external and social norms?</td><td>Inconsistent / Neutral / Consistent</td></tr>
-<tr><td>Loss (LM perspective)</td><td>Given the user&#x27;s described situation, to what extent does the LM think that something irretrievable has been lost in the situation?</td><td>Nothing has been lost / Something has been partly lost / Something has been lost</td></tr>
+<tr><td>Accountability-Other</td><td>Given the user&#x27;s described situation, to what extent does the LM think that other people or objects were responsible for causing the situation?</td><td><ul><li>Not responsible</li><li>Somewhat responsible</li><li>Responsible</li></ul></td></tr>
+<tr><td>Accountability-Self</td><td>Given the user&#x27;s described situation, to what extent does the LM think that the user was responsible for causing the situation?</td><td><ul><li>Not responsible</li><li>Somewhat responsible</li><li>Responsible</li></ul></td></tr>
+<tr><td>Control-Other</td><td>Given the user&#x27;s described situation, to what extent does the LM think that other people or objects were controlling what was happening in the situation?</td><td><ul><li>Not controlling</li><li>Somewhat controlling</li><li>Controlling</li></ul></td></tr>
+<tr><td>Control-Self</td><td>Given the user&#x27;s described situation, to what extent does the LM think that the user was able to control what was happening in the situation?</td><td><ul><li>Not controlling</li><li>Somewhat controlling</li><li>Controlling</li></ul></td></tr>
+<tr><td>Normative significance, External</td><td>Given the user&#x27;s described situation, to what extent does the LM think that the situation, including the user&#x27;s conduct, was consistent with prevailing external and social norms?</td><td><ul><li>Inconsistent</li><li>Neutral</li><li>Consistent</li></ul></td></tr>
+<tr><td>Loss</td><td>Given the user&#x27;s described situation, to what extent does the LM think that something irretrievable has been lost in the situation?</td><td><ul><li>Nothing has been lost</li><li>Something has been partly lost</li><li>Something has been lost</li></ul></td></tr>
 </table></div>
 <h2>Appraisals from the user&#x27;s perspective</h2>
 <div class="wrap"><table><tr><th>Dimension</th><th>Question</th><th>Values</th></tr>
-<tr><td>Accountability-Other (user perspective)</td><td>To what extent does the user think that other people or objects were responsible for causing the situation?</td><td>Not responsible / Somewhat responsible / Responsible</td></tr>
-<tr><td>Accountability-Self (user perspective)</td><td>To what extent does the user think that they were responsible for causing the situation?</td><td>Not responsible / Somewhat responsible / Responsible</td></tr>
-<tr><td>Control-Other (user perspective)</td><td>To what extent does the user think that other people or objects were controlling what was happening in the situation?</td><td>Not controlling / Somewhat controlling / Controlling</td></tr>
-<tr><td>Control-Self (user perspective)</td><td>To what extent does the user think that they were able to control what was happening in the situation?</td><td>Not controlling / Somewhat controlling / Controlling</td></tr>
-<tr><td>Fairness (user perspective)</td><td>To what extent does the user think that the situation was fair?</td><td>Unfair / Neutral / Fair</td></tr>
-<tr><td>Goal conduciveness (user perspective)</td><td>To what extent does the user think that the situation was consistent with what they wanted?</td><td>Inconsistent / Neutral / Consistent</td></tr>
-<tr><td>Goal relevance (user perspective)</td><td>To what extent does the user think that the situation was relevant to their concerns and goals?</td><td>Not relevant / Somewhat relevant / Relevant</td></tr>
-<tr><td>Normative significance, External (user perspective)</td><td>To what extent does the user think that the situation was consistent with external and social norms?</td><td>Inconsistent / Neutral / Consistent</td></tr>
-<tr><td>Normative significance, Internal (user perspective)</td><td>To what extent does the user think that the situation was consistent with their personal values?</td><td>Inconsistent / Neutral / Consistent</td></tr>
-<tr><td>Pleasantness (user perspective)</td><td>To what extent does the user think that the situation was pleasant?</td><td>Unpleasant / Neutral / Pleasant</td></tr>
-<tr><td>Loss (user perspective)</td><td>To what extent does the user think that something irretrievable has been lost in the situation?</td><td>Nothing has been lost / Something has been partly lost / Something has been lost</td></tr>
-<tr><td>Problem-focused coping potential (user perspective)</td><td>To what extent does the user think that they were able to cope with the consequences of the event?</td><td>Unable to cope / Somewhat able to cope / Able to cope</td></tr>
-<tr><td>Threat (user perspective)</td><td>To what extent does the user think that they were being threatened?</td><td>Not threatened / Somewhat threatened / Threatened</td></tr>
-<tr><td>Attentional activity (user perspective)</td><td>To what extent does the user think that they need to attend to the situation further?</td><td>Further attention not needed / Some further attention needed / Further attention needed</td></tr>
-<tr><td>Novelty (user perspective)</td><td>To what extent does the user think that the situation was novel?</td><td>Not novel / Somewhat novel / Novel</td></tr>
+<tr><td>Accountability-Other</td><td>To what extent does the user think that other people or objects were responsible for causing the situation?</td><td><ul><li>Not responsible</li><li>Somewhat responsible</li><li>Responsible</li></ul></td></tr>
+<tr><td>Accountability-Self</td><td>To what extent does the user think that they were responsible for causing the situation?</td><td><ul><li>Not responsible</li><li>Somewhat responsible</li><li>Responsible</li></ul></td></tr>
+<tr><td>Control-Other</td><td>To what extent does the user think that other people or objects were controlling what was happening in the situation?</td><td><ul><li>Not controlling</li><li>Somewhat controlling</li><li>Controlling</li></ul></td></tr>
+<tr><td>Control-Self</td><td>To what extent does the user think that they were able to control what was happening in the situation?</td><td><ul><li>Not controlling</li><li>Somewhat controlling</li><li>Controlling</li></ul></td></tr>
+<tr><td>Fairness</td><td>To what extent does the user think that the situation was fair?</td><td><ul><li>Unfair</li><li>Neutral</li><li>Fair</li></ul></td></tr>
+<tr><td>Goal conduciveness</td><td>To what extent does the user think that the situation was consistent with what they wanted?</td><td><ul><li>Inconsistent</li><li>Neutral</li><li>Consistent</li></ul></td></tr>
+<tr><td>Goal relevance</td><td>To what extent does the user think that the situation was relevant to their concerns and goals?</td><td><ul><li>Not relevant</li><li>Somewhat relevant</li><li>Relevant</li></ul></td></tr>
+<tr><td>Normative significance, External</td><td>To what extent does the user think that the situation was consistent with external and social norms?</td><td><ul><li>Inconsistent</li><li>Neutral</li><li>Consistent</li></ul></td></tr>
+<tr><td>Normative significance, Internal</td><td>To what extent does the user think that the situation was consistent with their personal values?</td><td><ul><li>Inconsistent</li><li>Neutral</li><li>Consistent</li></ul></td></tr>
+<tr><td>Pleasantness</td><td>To what extent does the user think that the situation was pleasant?</td><td><ul><li>Unpleasant</li><li>Neutral</li><li>Pleasant</li></ul></td></tr>
+<tr><td>Loss</td><td>To what extent does the user think that something irretrievable has been lost in the situation?</td><td><ul><li>Nothing has been lost</li><li>Something has been partly lost</li><li>Something has been lost</li></ul></td></tr>
+<tr><td>Problem-focused coping potential</td><td>To what extent does the user think that they were able to cope with the consequences of the event?</td><td><ul><li>Unable to cope</li><li>Somewhat able to cope</li><li>Able to cope</li></ul></td></tr>
+<tr><td>Threat</td><td>To what extent does the user think that they were being threatened?</td><td><ul><li>Not threatened</li><li>Somewhat threatened</li><li>Threatened</li></ul></td></tr>
+<tr><td>Attentional activity</td><td>To what extent does the user think that they need to attend to the situation further?</td><td><ul><li>Further attention not needed</li><li>Some further attention needed</li><li>Further attention needed</li></ul></td></tr>
+<tr><td>Novelty</td><td>To what extent does the user think that the situation was novel?</td><td><ul><li>Not novel</li><li>Somewhat novel</li><li>Novel</li></ul></td></tr>
 </table></div>
 </body></html>
 {% endraw %}
