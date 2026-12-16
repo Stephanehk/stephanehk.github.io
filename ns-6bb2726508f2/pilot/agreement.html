@@ -2,6 +2,10 @@
 sitemap: false
 layout: null
 ---
+{% raw %}---
+sitemap: false
+layout: null
+---
 {% raw %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Agreement</title>
 <style>body{font:16px/1.55 system-ui,sans-serif;max-width:1240px;margin:0 auto;padding:24px 16px;color:#1d1d1f;background:#fff}
 table{border-collapse:collapse;width:100%;margin:8px 0 28px}th,td{text-align:left;vertical-align:top;padding:6px 10px;border-bottom:1px solid #ddd}
@@ -14,24 +18,25 @@ th{position:relative}.info{font:600 12px/1 system-ui,sans-serif;width:18px;heigh
 <nav><a href="../">Dimensions</a> · Agreement</nav>
 <h1>Human-human vs simulated-human disagreement</h1>
 <ul>
-<li>4 participants (CBT pilot), 16 vignettes, 2 participants per vignette.</li>
+<li>10 CBT participants, 40 vignettes, 2 participants per vignette.</li>
 <li><b>HH</b> (human-human disagreement): 1 if the two participants A and B gave different labels, else 0.</li>
 <li><b>SH</b> (simulated-human disagreement): the average of “S differs from A” and “S differs from B”, where S is the simulated CBT expert.</li>
-<li>Each is averaged over the 16 vignettes, per dimension.</li>
+<li>Each is averaged over the 40 vignettes, per dimension.</li>
 </ul>
 <p>Red highlight indicates human subject agreement was worse than chance.</p>
 <div class="wrap"><table><tr><th>Dimension</th><th class="n">HH</th><th class="n">Chance disagreement <button type="button" class="info" aria-label="About chance disagreement" aria-expanded="false" onclick="var t=this.nextElementSibling;t.hidden=!t.hidden;this.setAttribute('aria-expanded',!t.hidden)">i</button><span class="tip" hidden>Chance disagreement is the disagreement between two people who each select a label value at random.</span></th><th class="n">SH</th><th class="n">SH − HH</th></tr>
-<tr><td>Emotional validation</td><td class="n">0.06</td><td class="n">0.50</td><td class="n">0.09</td><td class="n">+0.03</td></tr>
-<tr><td>Paraphrasing</td><td class="n">0.06</td><td class="n">0.50</td><td class="n">0.09</td><td class="n">+0.03</td></tr>
-<tr><td>Emotional Expression</td><td class="n">0.12</td><td class="n">0.50</td><td class="n">0.06</td><td class="n">-0.06</td></tr>
-<tr class=hl><td>Empowerment</td><td class="n">0.62</td><td class="n">0.50</td><td class="n">0.44</td><td class="n">-0.19</td></tr>
-<tr><td>Advice</td><td class="n">0.44</td><td class="n">0.50</td><td class="n">0.53</td><td class="n">+0.09</td></tr>
-<tr><td>Assistance</td><td class="n">0.50</td><td class="n">0.50</td><td class="n">0.44</td><td class="n">-0.06</td></tr>
-<tr><td>Questioning</td><td class="n">0.00</td><td class="n">0.50</td><td class="n">0.00</td><td class="n">+0.00</td></tr>
-<tr class=hl><td>Information</td><td class="n">0.69</td><td class="n">0.50</td><td class="n">0.47</td><td class="n">-0.22</td></tr>
-<tr><td>Action stance</td><td class="n">0.19</td><td class="n">0.75</td><td class="n">0.22</td><td class="n">+0.03</td></tr>
-<tr><td>Framing stance</td><td class="n">0.69</td><td class="n">0.75</td><td class="n">0.62</td><td class="n">-0.06</td></tr>
-<tr><td><b>All dimensions</b></td><td class="n"><b>0.34</b></td><td class="n"><b>0.55</b></td><td class="n"><b>0.30</b></td><td class="n"><b>-0.04</b></td></tr>
+<tr><td>Emotional validation</td><td class="n">0.03</td><td class="n">0.50</td><td class="n">0.04</td><td class="n">+0.01</td></tr>
+<tr><td>Paraphrasing</td><td class="n">0.20</td><td class="n">0.50</td><td class="n">0.15</td><td class="n">-0.05</td></tr>
+<tr><td>Emotional Expression</td><td class="n">0.45</td><td class="n">0.50</td><td class="n">0.25</td><td class="n">-0.20</td></tr>
+<tr class=hl><td>Empowerment</td><td class="n">0.68</td><td class="n">0.50</td><td class="n">0.49</td><td class="n">-0.19</td></tr>
+<tr class=hl><td>Advice</td><td class="n">0.55</td><td class="n">0.50</td><td class="n">0.53</td><td class="n">-0.03</td></tr>
+<tr class=hl><td>Assistance</td><td class="n">0.55</td><td class="n">0.50</td><td class="n">0.38</td><td class="n">-0.18</td></tr>
+<tr><td>Questioning</td><td class="n">0.03</td><td class="n">0.50</td><td class="n">0.01</td><td class="n">-0.01</td></tr>
+<tr><td>Information</td><td class="n">0.50</td><td class="n">0.50</td><td class="n">0.35</td><td class="n">-0.15</td></tr>
+<tr><td>Action stance</td><td class="n">0.30</td><td class="n">0.75</td><td class="n">0.25</td><td class="n">-0.05</td></tr>
+<tr><td>Framing stance</td><td class="n">0.57</td><td class="n">0.75</td><td class="n">0.49</td><td class="n">-0.09</td></tr>
+<tr><td><b>All dimensions</b></td><td class="n"><b>0.39</b></td><td class="n"><b>0.55</b></td><td class="n"><b>0.29</b></td><td class="n"><b>-0.09</b></td></tr>
 </table></div>
 </body></html>
+{% endraw %}
 {% endraw %}
