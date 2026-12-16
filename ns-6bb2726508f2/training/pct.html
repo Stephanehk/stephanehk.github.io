@@ -366,6 +366,9 @@ body:has(.lucky-garden) .survey-card { background: var(--surface); }
 .page-title { margin: 0 0 4px; font-size: clamp(22px, 2.8vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 .dim-choice-ex { margin: 4px 0 0; font-size: 14.5px; font-style: italic; color: var(--ink-soft); }
 
+.principle-agree{margin-top:20px;border-top:1px solid #e5e5e5;padding-top:14px}
+.principle-agree .write-box{min-height:0}
+
 </style>
   </head>
   <body>
@@ -1532,6 +1535,7 @@ const state = {
   q1: { attempt: 1, answers: {} }, // answers: item id -> {picked, correct, source, attempt}
   example: {}, // strategy name -> picked answer
   written: {}, // vignette id -> the response the participant wrote before labeling
+  principleAgree: {}, // principle id -> {answer: Yes/No/I don't know, explanation} (user, 2026-12-16: validation by participants)
   main: {}, // vignette id -> { strategy name -> picked answer } (debug-only main task for now)
   mainIds: [], // the MAIN_N vignette ids sampled for this participant, in presentation order
   startedAt: new Date().toISOString(),
@@ -1808,6 +1812,31 @@ function renderCards(k) {
     }
     body.appendChild(ex);
   }
+  // Principle validation by participants (user, 2026-12-16): agree / disagree / don't know, plus an optional explanation.
+  // Shown once the participant presses Next on the principle (or at once when coming back to an answered one).
+  const agree = state.principleAgree[c.id] || (state.principleAgree[c.id] = { answer: null, explanation: "" });
+  const q = el("div", "principle-agree");
+  q.hidden = !agree.answer;
+  q.appendChild(el("p", "survey-question-text", `Does this principle correctly describe an aspect of ${SCHOOL.short}?`));
+  const choices = el("div", "control-choices");
+  for (const opt of ["Yes", "No", "I don't know"]) {
+    const label = el("label", "control-choice");
+    const input = document.createElement("input");
+    input.type = "radio"; input.name = `agree-${c.id}`; input.value = opt; input.checked = agree.answer === opt;
+    input.addEventListener("change", () => { agree.answer = opt; sync(); });
+    label.append(input, el("span", null, opt));
+    choices.appendChild(label);
+  }
+  q.appendChild(choices);
+  q.appendChild(el("p", "survey-question-text", "Please explain your answer (optional)."));
+  const ta = el("textarea", "write-box");
+  ta.rows = 4; ta.spellcheck = true; ta.value = agree.explanation;
+  for (const ev of ["paste", "drop"]) ta.addEventListener(ev, (e) => e.preventDefault());
+  ta.addEventListener("beforeinput", (e) => { if (e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop") e.preventDefault(); });
+  ta.addEventListener("input", () => { agree.explanation = ta.value; sync(); });
+  q.appendChild(ta);
+  body.appendChild(q);
+  const answered = () => Boolean(agree.answer);
   card.appendChild(body);
   const back = button("← Back", true);
   back.addEventListener("click", () => go(k === 0 ? "introquiz" : `cards:${k - 1}`));
@@ -1815,12 +1844,16 @@ function renderCards(k) {
   // If the browser cannot speak (button hidden, or disabled after a speech error) Next works at once.
   const mustListen = () => listen && !listen.hidden && !listen.disabled && !listened.has(k);
   const next = button("Next →");
+  function sync() { next.disabled = !q.hidden && !answered(); }
+  sync();
   next.addEventListener("click", () => {
     if (mustListen()) {
       flashMessage(listen.classList.contains("speak-button--on") ? "Please listen to the end of the example to continue" : "Please listen to the example to continue");
       listen.classList.remove("speak-button--attention"); void listen.offsetWidth; listen.classList.add("speak-button--attention");
       return;
     }
+    if (q.hidden) { q.hidden = false; sync(); q.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (!answered()) return;
     if (k === CARDS.length - 1) { state.critters = Math.max(state.critters, 1); go("q1intro"); }
     else go(`cards:${k + 1}`);
   });
@@ -2308,6 +2341,13 @@ if ("speechSynthesis" in window) window.speechSynthesis.getVoices(); // voices l
 // Microphone button that reads `parts` aloud with the browser's speech synthesis; click again to stop. A part is a
 // sentence, or {text, speaker: 0|1} for a two-person exchange read in two voices.
 // `onDone` runs only when the last part finishes playing, not when the reading is stopped or interrupted.
+// Fallback (2026-12-16, participants stuck on silent speech that never ended): if the reading has not finished within
+// its expected length plus a margin, `onDone` runs anyway, so a browser whose speech is broken never blocks Next.
+const SPEECH_CHARS_PER_SEC = 12; // slower than typical browser speech (about 14-16), so the fallback rarely fires early
+const speechFallbackMs = (parts) => {
+  const chars = parts.reduce((n, x) => n + (typeof x === "string" ? x : x.text).length, 0);
+  return Math.round((chars / SPEECH_CHARS_PER_SEC) * 1250 + 4000);
+};
 function speakButton(parts, label = "Listen to the situation", onStart = null, onDone = null) {
   const b = el("button", "speak-button");
   b.type = "button";
@@ -2326,6 +2366,21 @@ function speakButton(parts, label = "Listen to the situation", onStart = null, o
     const twoVoices = parts.some((x) => typeof x !== "string");
     const pair = twoVoices ? voicePair() : [{ voice: bestVoice(), pitch: 1 }];
     speaking = true; b.classList.add("speak-button--on");
+    let finished = false, started = false;
+    // Speech that never starts (no voices, a broken engine) unlocks Next after 4 s; speech that starts but never ends
+    // unlocks it after its expected length plus a margin.
+    setTimeout(() => {
+      if (started || finished || myRun !== run || myEpoch !== speechEpoch) return;
+      try { state.log.push({ speechNeverStarted: label, at: new Date().toISOString() }); } catch (e) { /* ignore */ }
+      if (onDone) onDone();
+      const cap = b.parentNode && b.parentNode.querySelector(".speak-caption");
+      if (cap) cap.textContent = "Audio is not available in this browser. Please read the text.";
+    }, 4000);
+    setTimeout(() => {
+      if (finished || myRun !== run || myEpoch !== speechEpoch) return; // finished, stopped, or left the page
+      try { state.log.push({ speechFallback: label, at: new Date().toISOString(), speaking: window.speechSynthesis.speaking }); } catch (e) { /* ignore */ }
+      if (onDone) onDone();
+    }, speechFallbackMs(parts));
     parts.forEach((part, k) => {
       const raw = typeof part === "string" ? part : part.text;
       const { voice, pitch } = pair[typeof part === "string" ? 0 : part.speaker];
@@ -2333,7 +2388,8 @@ function speakButton(parts, label = "Listen to the situation", onStart = null, o
       const u = new SpeechSynthesisUtterance(text);
       if (voice) { u.voice = voice; u.lang = voice.lang; }
       u.rate = 1; u.pitch = pitch;
-      if (k === parts.length - 1) u.onend = () => { if (myRun !== run || myEpoch !== speechEpoch) return; if (onDone) onDone(); stop(); };
+      u.onstart = () => { started = true; };
+      if (k === parts.length - 1) u.onend = () => { if (myRun !== run || myEpoch !== speechEpoch) return; finished = true; if (onDone) onDone(); stop(); };
       u.onerror = (e) => { if (e.error === "canceled" || e.error === "interrupted") return; stop(); b.disabled = true; b.title = "Speech is not available in this browser"; b.setAttribute("aria-label", b.title); };
       window.speechSynthesis.speak(u);
     });
@@ -2541,7 +2597,7 @@ function renderMainItem(vi, si) {
 
 function exportData() {
   return { school: SCHOOL.key, slotPool: typeof SLOT_POOL_KEY !== "undefined" ? SLOT_POOL_KEY : null, assignment: ASSIGNED ? { hash: assignment.hash, group: assignment.group, copy: assignment.copy } : null, prolificId: state.prolificId, license: state.license, approachTraining: state.approachTraining, priorKnowledge: state.priorKnowledge, startedAt: state.startedAt, finishedAt: new Date().toISOString(),
-    q1: state.q1, example: state.example, written: state.written, mainIds: state.mainIds, main: state.main, log: state.log,
+    q1: state.q1, example: state.example, written: state.written, principleAgree: state.principleAgree, mainIds: state.mainIds, main: state.main, log: state.log,
     q1Score: quizScore(state.q1, Q1_ITEMS), q1Total: Q1_ITEMS.length, q1PassShare: THRESHOLDS.passShare, userAgent: navigator.userAgent };
 }
 function exportText() { return JSON.stringify(exportData(), null, 1); }
@@ -2601,7 +2657,7 @@ function renderExit() {
 }
 
 function resetAll() {
-  state.critters = 0; state.q1 = { attempt: 1, answers: {} }; state.example = {}; state.exampleChecked = false; state.written = {}; state.main = {}; state.mainIds = []; state.priorKnowledge = null;
+  state.critters = 0; state.q1 = { attempt: 1, answers: {} }; state.example = {}; state.exampleChecked = false; state.written = {}; state.principleAgree = {}; state.main = {}; state.mainIds = []; state.priorKnowledge = null;
   state.startedAt = new Date().toISOString();
   go("consent");
 }
@@ -2673,5 +2729,4 @@ boot();
 </script>
   </body>
 </html>
-
 {% endraw %}
