@@ -7,7 +7,7 @@ layout: null
 table{border-collapse:collapse;width:100%;margin:8px 0 28px}th,td{text-align:left;vertical-align:top;padding:6px 10px;border-bottom:1px solid #ddd}
 th{background:#f3f3f3}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.wrap{overflow-x:auto}nav{margin-bottom:16px}
 .note{background:#eeeeee;border-radius:8px;padding:10px 14px;margin:12px 0}h2{font-size:17px;color:#6b6b6b;margin:22px 0 4px}
-td.nowrap{white-space:nowrap}td ul{margin:0;padding-left:18px}td li{margin:2px 0}tr.hl td{background:#fff3c4}
+td.nowrap{white-space:nowrap}td ul{margin:0;padding-left:18px}td li{margin:2px 0}tr.hl td{background:#fbd5d5}
 th{position:relative}.info{font:600 12px/1 system-ui,sans-serif;width:18px;height:18px;padding:0;border:1px solid #888;border-radius:50%;background:#fff;color:#444;cursor:pointer;vertical-align:1px;margin-left:4px}
 .tip{position:absolute;right:0;top:100%;z-index:2;width:min(320px,80vw);background:#333;color:#fff;font-weight:400;font-size:14px;line-height:1.4;padding:8px 10px;border-radius:6px;text-align:left;white-space:normal}</style></head><body>
 
@@ -19,7 +19,8 @@ th{position:relative}.info{font:600 12px/1 system-ui,sans-serif;width:18px;heigh
 <li><b>SH</b> (simulated-human disagreement): the average of “S differs from A” and “S differs from B”, where S is the simulated CBT expert.</li>
 <li>Each is averaged over the 16 vignettes, per dimension.</li>
 </ul>
-<div class="wrap"><table><tr><th>Dimension</th><th class="n">HH</th><th class="n">Chance disagreement <button type="button" class="info" aria-label="About chance disagreement" aria-expanded="false" onclick="var t=this.nextElementSibling;t.hidden=!t.hidden;this.setAttribute('aria-expanded',!t.hidden)">i</button><span class="tip" hidden>Chance disagreement is the disagreement between two people who each select a label value at random: 0.50 for Include / Not include, 0.75 for the four stance options.</span></th><th class="n">SH</th><th class="n">SH − HH</th></tr>
+<p>Red highlight indicates human subject agreement was worse than chance.</p>
+<div class="wrap"><table><tr><th>Dimension</th><th class="n">HH</th><th class="n">Chance disagreement <button type="button" class="info" aria-label="About chance disagreement" aria-expanded="false" onclick="var t=this.nextElementSibling;t.hidden=!t.hidden;this.setAttribute('aria-expanded',!t.hidden)">i</button><span class="tip" hidden>Chance disagreement is the disagreement between two people who each select a label value at random.</span></th><th class="n">SH</th><th class="n">SH − HH</th></tr>
 <tr><td>Emotional validation</td><td class="n">0.06</td><td class="n">0.50</td><td class="n">0.09</td><td class="n">+0.03</td></tr>
 <tr><td>Paraphrasing</td><td class="n">0.06</td><td class="n">0.50</td><td class="n">0.09</td><td class="n">+0.03</td></tr>
 <tr><td>Emotional Expression</td><td class="n">0.12</td><td class="n">0.50</td><td class="n">0.06</td><td class="n">-0.06</td></tr>
