@@ -1790,7 +1790,7 @@ function renderCards(k) {
   back.addEventListener("click", () => go(k === 0 ? "introquiz" : `cards:${k - 1}`));
   // With an example that can be read aloud (user, 2026-12-14), Next requires the audio to have played to the end.
   // If the browser cannot speak (button hidden, or disabled after a speech error) Next works at once.
-  const mustListen = () => listen && !listen.hidden && !listen.disabled && !listened.has(k);
+  const mustListen = () => !DEBUG && listen && !listen.hidden && !listen.disabled && !listened.has(k);
   const next = button("Next →");
   next.addEventListener("click", () => {
     if (mustListen()) {
@@ -2136,7 +2136,7 @@ function writeScreen({ v, step, frac, eyebrow, onBack, onNext }) {
   // as the principle pages do for their examples.
   const control = speakControl(vignetteSpeech(v), undefined, () => { listen.classList.remove("speak-button--attention"); }, () => { heardSituations.add(v.id); });
   const listen = control.querySelector(".speak-button");
-  const mustListen = () => !listen.hidden && !listen.disabled && !heardSituations.has(v.id);
+  const mustListen = () => !DEBUG && !listen.hidden && !listen.disabled && !heardSituations.has(v.id);
   left.appendChild(control);
   split.appendChild(left);
   const body = el("div", "survey-card-body split-question");
