@@ -1588,6 +1588,7 @@ function nav(...buttons) {
 }
 let speechEpoch = 0; // bumped when leaving a screen, so speech cancelled by navigation never counts as finished
 function go(key) {
+  state.log.push({ screen: key, at: new Date().toISOString() }); // per-screen timing (user, 2026-12-18)
   speechEpoch++;
   if (typeof stopDictation === "function") stopDictation(); // stop speech-to-text when leaving a writing page
   if ("speechSynthesis" in window) window.speechSynthesis.cancel(); // stop any read-aloud when leaving a screen
@@ -2259,7 +2260,7 @@ const MAIN_STEP = 3;
 const MAIN_LINK = typeof ASSIGNMENT === "undefined" && !DEBUG && typeof Slots !== "undefined";
 let assignment = typeof ASSIGNMENT !== "undefined" ? ASSIGNMENT : null;
 let ASSIGNED = !!assignment;
-let MAIN_N = ASSIGNED ? assignment.ids.length : 8;
+let MAIN_N = ASSIGNED ? assignment.ids.length : 10; // debug sample size (10 since 2026-12-18)
 const poolById = Object.fromEntries(VIGNETTE_POOL.map((v) => [v.id, v]));
 function sampleMain() {
   let ids = ASSIGNED ? [...assignment.ids] : VIGNETTE_POOL.map((v) => v.id);
