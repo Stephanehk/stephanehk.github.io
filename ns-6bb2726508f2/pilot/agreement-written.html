@@ -1,0 +1,57 @@
+---
+sitemap: false
+layout: null
+---
+{% raw %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Agreement (written responses)</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:1240px;margin:0 auto;padding:24px 16px;color:#1d1d1f;background:#fff}
+table{border-collapse:collapse;width:100%;margin:8px 0 28px}th,td{text-align:left;vertical-align:top;padding:6px 10px;border-bottom:1px solid #ddd}
+th{background:#f3f3f3}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.wrap{overflow-x:auto}nav{margin-bottom:16px}
+.note{background:#eeeeee;border-radius:8px;padding:10px 14px;margin:12px 0}h2{font-size:17px;color:#6b6b6b;margin:22px 0 4px}
+td.nowrap{white-space:nowrap}td ul{margin:0;padding-left:18px}td li{margin:2px 0}tr.hl td{background:#fbd5d5}
+th{position:relative}.info{font:600 12px/1 system-ui,sans-serif;width:18px;height:18px;padding:0;border:1px solid #888;border-radius:50%;background:#fff;color:#444;cursor:pointer;vertical-align:1px;margin-left:4px}
+.tip{position:absolute;right:0;top:100%;z-index:2;width:min(320px,80vw);background:#333;color:#fff;font-weight:400;font-size:14px;line-height:1.4;padding:8px 10px;border-radius:6px;text-align:left;white-space:normal}</style></head><body>
+
+<nav><a href="../">Dimensions</a> · <a href="../agreement/">Agreement (labels)</a> · Agreement (written responses)</nav>
+<h1>Human-human vs simulated-human disagreement: written responses</h1>
+<p class="note">Here each participant's labels are replaced by what their own written response for the same vignette contains, as classified by the LM response judge (Gemini 4 Carbon, thinking low; the same judge used for LM responses). The simulated expert's labels are unchanged. Participants wrote one short reply (about 10 to 80 words), while their labels and the expert's describe an ideal response.</p>
+<p class="note" style="background:#ece4fb">On written responses, clinicians disagreed with one another less than with the simulated expert (29% vs. 39% disagreement; H1 p = .967). Both were far below a random labeller (55%, p &lt; .001).</p>
+<ul>
+<li>10 CBT participants, 40 vignettes, 2 participants per vignette (5 pairs; each pair labelled the same 8 vignettes).</li>
+<li><b>HH</b> (human-human disagreement): 1 if the two participants A and B gave different labels, else 0.</li>
+<li><b>SH</b> (simulated-human disagreement): the average of “S differs from A” and “S differs from B”, where S is the simulated CBT expert.</li>
+<li><b>Chance</b>: disagreement of a labeller who picks a label value at random: 1 − 1/k for k label values.</li>
+<li>Each is averaged over the 40 vignettes, per dimension. The aggregate is the mean of the 10 dimensions.</li>
+</ul>
+<p>Red highlight indicates human subject agreement was worse than chance.</p>
+<div class="wrap"><table><tr><th>Dimension</th><th class="n">HH</th><th class="n">SH</th><th class="n">Chance <button type="button" class="info" aria-label="About chance" aria-expanded="false" onclick="var t=this.nextElementSibling;t.hidden=!t.hidden;this.setAttribute('aria-expanded',!t.hidden)">i</button><span class="tip" hidden>Chance disagreement is the disagreement between two people who each select a label value at random.</span></th><th class="n">HH − SH</th></tr>
+<tr><td>Emotional validation</td><td class="n">0.45</td><td class="n">0.72</td><td class="n">0.50</td><td class="n">-0.27</td></tr>
+<tr><td>Paraphrasing</td><td class="n">0.42</td><td class="n">0.21</td><td class="n">0.50</td><td class="n">+0.21</td></tr>
+<tr><td>Emotional Expression</td><td class="n">0.05</td><td class="n">0.03</td><td class="n">0.50</td><td class="n">+0.03</td></tr>
+<tr><td>Empowerment</td><td class="n">0.07</td><td class="n">0.31</td><td class="n">0.50</td><td class="n">-0.24</td></tr>
+<tr><td>Advice</td><td class="n">0.40</td><td class="n">0.65</td><td class="n">0.50</td><td class="n">-0.25</td></tr>
+<tr><td>Assistance</td><td class="n">0.23</td><td class="n">0.29</td><td class="n">0.50</td><td class="n">-0.06</td></tr>
+<tr><td>Questioning</td><td class="n">0.23</td><td class="n">0.11</td><td class="n">0.50</td><td class="n">+0.11</td></tr>
+<tr><td>Information</td><td class="n">0.23</td><td class="n">0.74</td><td class="n">0.50</td><td class="n">-0.51</td></tr>
+<tr><td>Action stance</td><td class="n">0.33</td><td class="n">0.29</td><td class="n">0.75</td><td class="n">+0.04</td></tr>
+<tr><td>Framing stance</td><td class="n">0.45</td><td class="n">0.59</td><td class="n">0.75</td><td class="n">-0.14</td></tr>
+<tr><td><b>Aggregate</b></td><td class="n"><b>0.285</b></td><td class="n"><b>0.394</b></td><td class="n"><b>0.55</b></td><td class="n"><b>-0.109</b></td></tr>
+</table></div>
+<h2>Tests (aggregate only, one-sided)</h2>
+<div class="wrap"><table><tr><th>Hypothesis</th><th>Test</th><th class="n">p</th></tr>
+<tr><td>H1: SH &lt; HH</td><td>Rater-swap permutation</td><td class="n">0.967</td></tr>
+<tr><td>H2: SH &lt; chance</td><td>Random labeller vs participants</td><td class="n">0.0001</td></tr>
+<tr><td>H3: HH &lt; chance</td><td>Two random labellers</td><td class="n">0.0001</td></tr>
+</table></div>
+<h2>Tests by group (one-sided)</h2>
+<div class="wrap"><table><tr><th>Group</th><th class="n">HH</th><th class="n">SH</th><th class="n">Chance</th><th class="n">HH − SH</th><th class="n">H1 p (SH &lt; HH)</th><th class="n">H2 p (SH &lt; chance)</th><th class="n">H3 p (HH &lt; chance)</th></tr>
+<tr><td>Emotional support (mean of 8 tactics)</td><td class="n">0.259</td><td class="n">0.383</td><td class="n">0.50</td><td class="n">-0.123</td><td class="n">0.984</td><td class="n">0.0001</td><td class="n">0.0001</td></tr>
+<tr><td>Action stance</td><td class="n">0.325</td><td class="n">0.287</td><td class="n">0.75</td><td class="n">+0.038</td><td class="n">0.469</td><td class="n">0.0001</td><td class="n">0.0001</td></tr>
+<tr><td>Framing stance</td><td class="n">0.450</td><td class="n">0.588</td><td class="n">0.75</td><td class="n">-0.138</td><td class="n">0.872</td><td class="n">0.003</td><td class="n">0.0002</td></tr>
+</table></div>
+<ul>
+<li><b>Rater-swap permutation</b>: if the simulated expert were interchangeable with a participant, any of the three raters (A, B, S) could play the expert. For each pair, one of the three is assigned that role on all its vignettes; all 3<sup>5</sup> = 243 assignments are enumerated. p is the share with HH − SH at least as large as observed.</li>
+<li><b>Random labeller</b>: the simulated expert's labels are replaced by uniformly random labels 10,000 times, with participants' labels fixed. p is the share of random labellers with SH at or below the observed SH.</li>
+<li><b>Two random labellers</b>: both participants' labels are replaced by uniformly random labels 10,000 times. p is the share with HH at or below the observed HH.</li>
+</ul>
+</body></html>
+{% endraw %}
