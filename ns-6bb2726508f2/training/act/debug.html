@@ -2115,9 +2115,14 @@ function writeScreen({ v, step, frac, eyebrow, onBack, onNext, nextLabel = "Next
         ta.scrollTop = ta.scrollHeight;
       };
       rec.onerror = (e) => {
-        if (e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "audio-capture") {
+        // Silence ("no-speech") and our own abort just end the session (restarted while recording). Any other error
+        // stops recording, so a browser whose speech service fails (e.g. Brave, Opera: the API exists but has no
+        // backend, error "network") does not restart in a loop.
+        if (e.error !== "no-speech" && e.error !== "aborted") {
           wanted = false;
-          flashMessage(e.error === "audio-capture" ? "No microphone was found. Please type your response instead." : "Microphone access was blocked. Please allow it in your browser, or type your response.");
+          flashMessage(e.error === "audio-capture" ? "No microphone was found. Please type your response instead."
+            : e.error === "not-allowed" ? "Microphone access was blocked. Please allow it in your browser, or type your response."
+            : "Speech input is not working in this browser. Please type your response instead.");
         }
         state.log.push({ dictationError: e.error, vignette: v.id, at: new Date().toISOString() });
       };
