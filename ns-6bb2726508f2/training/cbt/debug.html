@@ -1488,11 +1488,11 @@ const Slots = (() => {
 
 </script>
     <script>
-// The training flow: welcome -> one principle per page -> quiz -> practice response -> main task (written responses)
-// -> done. The response-strategy pages and labels were removed on 2026-12-18 (user): participants only write. Content comes from content_<school>.js, decorations from garden.js.
+// The training flow: welcome -> one principle per page -> quiz -> main task (written responses) -> done.
+// The practice example was removed on 2026-12-18 (user). The response-strategy pages and labels were removed on 2026-12-18 (user): participants only write. Content comes from content_<school>.js, decorations from garden.js.
 // State lives in memory only: every load starts at the welcome screen (user decision 2026-11-07).
 
-const STEPS = ["Welcome", "Principles", "Quiz", "Example", "Main task", "Done"];
+const STEPS = ["Welcome", "Principles", "Quiz", "Main task", "Done"];
 // Debug mode (skip buttons, continue past a failed quiz): ?debug or a /debug path.
 const DEBUG = new URLSearchParams(window.location.search).has("debug") || /\/debug(\/|\/index\.html)?$/.test(window.location.pathname);
 
@@ -1513,7 +1513,7 @@ const state = {
   prolificId: new URLSearchParams(window.location.search).get("PROLIFIC_PID") || "", // Prolific can pass it in the study URL
   critters: 0,
   q1: { attempt: 1, answers: {} }, // answers: item id -> {picked, correct, source, attempt}
-  written: {}, // vignette id -> the response the participant wrote (practice example and main task)
+  written: {}, // vignette id -> the response the participant wrote (main task)
   dictated: {}, // vignette id -> true when any of the response came from speech transcription
   principleAgree: {}, // principle id -> {answer: Yes/No/I don't know, explanation} (user, 2026-12-16: validation by participants)
   mainIds: [], // the MAIN_N vignette ids sampled for this participant, in presentation order
@@ -2022,14 +2022,14 @@ function renderQ1Result() {
   resultScreen({
     step: 2, score: quizScore(state.q1, Q1_ITEMS), total: Q1_ITEMS.length, outcome,
     passLabel: "Nice job!",
-    onPass: () => go("exintro"),
+    onPass: () => go(DEBUG || ASSIGNED ? "mainintro" : "done"),
     onRetake: () => { state.q1.attempt = 2; go("q1:0"); },
     onExit: () => { state.exitReason = "quiz"; go("exit"); },
   });
 }
 
 // ---------------------------------------------------------------------------
-// Practice example: one vignette, written response only (no feedback).
+// Writing page (main task).
 
 // Shown vignettes are cut to a few verbatim phrases (bullets_<school>.js); without bullets the full text is shown.
 const BULLETS = typeof VIGNETTE_BULLETS !== "undefined" ? VIGNETTE_BULLETS : {};
@@ -2158,15 +2158,6 @@ function writeScreen({ v, step, frac, eyebrow, onBack, onNext, nextLabel = "Next
   bodyEl.appendChild(card);
 }
 
-function renderExampleIntro() {
-  signpost({
-    step: 3, frac: 0,
-    text: "Next, we will do a practice example.",
-    back: () => go("q1result"),
-    next: () => go("exwrite"),
-  });
-}
-
 // Microphone button with a "Click to listen" caption.
 function speakControl(text, label, onStart, onDone) {
   const wrap = el("div", "speak-control");
@@ -2255,15 +2246,11 @@ function speakButton(parts, label = "Listen to the situation", onStart = null, o
   return b;
 }
 
-function renderExampleWrite() {
-  writeScreen({ v: EXAMPLE, step: 3, frac: 0.5, onBack: () => go("exintro"), onNext: () => go(DEBUG || ASSIGNED ? "mainintro" : "done") });
-}
-
 // ---------------------------------------------------------------------------
 // Main task: one writing page per vignette.
 // Vignettes are sampled at random from the pool when the participant reaches the intro.
 
-const MAIN_STEP = 4;
+const MAIN_STEP = 3;
 // A link page (training/<hash>/, built by build.py from assignments.json) defines ASSIGNMENT = {hash, group, ids}: the
 // participant labels exactly those vignettes, in an order shuffled per participant. Without it (the school pages),
 // MAIN_N vignettes are sampled uniformly from VIGNETTE_POOL and the main task is debug-only.
@@ -2288,7 +2275,17 @@ function renderMainIntro() {
     step: MAIN_STEP, frac: 0,
     text: `Now you’re ready for the main task! We will ask you to respond to ${MAIN_N} situations.`,
     extra: el("p", "signpost-note", "This is the last part of the study!"),
-    back: () => go("exwrite"),
+    back: () => go("q1result"),
+    next: () => go("maininstr"),
+  });
+}
+
+// How the main task works (user, 2026-12-18).
+function renderMainInstructions() {
+  signpost({
+    step: MAIN_STEP, frac: 0,
+    text: `First, read or listen to the summary of the person’s situation. Then write or speak your full response to the person following the principles of ${SCHOOL.short}.`,
+    back: () => go("mainintro"),
     next: () => go("mv:0"),
     nextLabel: "Begin →",
   });
@@ -2300,7 +2297,7 @@ function renderMainVignette(vi) {
   writeScreen({
     v, step: MAIN_STEP, frac: mainFrac(vi), eyebrow: `Situation ${vi + 1} of ${MAIN_N}`,
     nextLabel: MAIN_LINK && lastV ? "Submit answers" : "Next →",
-    onBack: () => go(vi === 0 ? "mainintro" : `mv:${vi - 1}`),
+    onBack: () => go(vi === 0 ? "maininstr" : `mv:${vi - 1}`),
     onNext: () => go(lastV ? "done" : `mv:${vi + 1}`),
   });
 }
@@ -2394,9 +2391,8 @@ function render() {
     case "q1intro": return renderQ1Intro();
     case "q1": return renderQuizItem("q1", i);
     case "q1result": return renderQ1Result();
-    case "exintro": return renderExampleIntro();
-    case "exwrite": return renderExampleWrite();
     case "mainintro": return renderMainIntro();
+    case "maininstr": return renderMainInstructions();
     case "mv": return renderMainVignette(i);
     case "done": return renderDone();
     case "exit": return renderExit();
